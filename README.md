@@ -31,7 +31,7 @@ PORT=3000 node server.js            # macOS / Linux
 
 ### Opção 2 — abrir direto
 
-Dê dois cliques em `index.html`. No computador, tudo funciona (3D, salvar, exportar, animar), exceto a colaboração ao vivo, que precisa do `server.js`. Em celulares, abrir uma pasta local pelo navegador é limitado: a criptografia e o PWA podem não funcionar, então use o GitHub Pages.
+Dê dois cliques em `index.html`. O arquivo é autocontido (CSS e JavaScript embutidos), então o app abre igual mesmo sem servidor. No computador, tudo funciona (3D, salvar, exportar, animar), exceto a colaboração ao vivo, que precisa do `server.js`. Em celulares, abrir uma pasta local pelo navegador é limitado: a criptografia e o PWA podem não funcionar, então use o GitHub Pages.
 
 ### Opção 3 — celular (recomendado)
 
@@ -50,10 +50,18 @@ Servindo por `http://localhost` ou HTTPS, o navegador oferece **"Instalar aplica
 
 O app é 100% estático e já vem com um workflow pronto em `.github/workflows/pages.yml`.
 
-1. Crie um repositório no GitHub e envie esta pasta (o `.github` inclusive).
+1. Crie um repositório no GitHub e envie o conteúdo desta pasta — o `.github` inclusive. Para o site funcionar basta o **`index.html`** (ele já vem com todo o CSS e JavaScript dentro), mais `manifest.webmanifest`, `sw.js`, `icon.svg` e `.nojekyll`.
 2. No repositório, abra **Settings → Pages** e escolha **Source: GitHub Actions**.
-3. Faça um `push` na branch `main`. O workflow **Publicar no GitHub Pages** monta e publica o site.
+3. Faça um `push` na branch `main` (ou `master`). O workflow **Publicar no GitHub Pages** monta e publica o site.
 4. O endereço fica no formato `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/`.
+
+Se aparecer **“Atualize ou torne este repositório público para habilitar as Páginas”**, o repositório está **privado** e o seu plano do GitHub não inclui Pages em repositório privado. Escolha uma opção:
+
+- **Tornar o repositório público:** Settings → General → Danger Zone → Change repository visibility → **Public**. Depois volte em Pages.
+- **Continuar privado:** use Netlify, Cloudflare Pages ou Vercel (aceitam repositório privado no plano gratuito), ou arraste a pasta em `app.netlify.com/drop`.
+- **Plano pago:** GitHub Pro/Enterprise libera Pages em repositório privado.
+
+Depois de tornar público, se o workflow não aparecer, use **Source: Deploy from a branch → branch `main` → pasta `/ (root)`**. O app é estático e funciona igual.
 
 O service worker e o PWA continuam funcionando no Pages porque o site é servido por HTTPS. A colaboração ao vivo (`server.js` + SSE) não roda no Pages; para usá-la, rode o servidor localmente ou publique o `server.js` em um serviço Node.
 
@@ -131,16 +139,28 @@ O vídeo completo não é enviado: apenas os quadros escolhidos vão para o Goog
 ## Estrutura
 
 ```
-index.html            interface
+index.html            app pronto para publicar (gerado pelo build: HTML + CSS + JS embutidos)
+src/index.html        fonte da interface (é aqui que se edita)
 css/app.css           estilos responsivos
 js/app.js             estado, cena 3D, animação, exportação, colaboração e análise de vídeo com IA
 js/lock.js            tela de senha (hash PBKDF2-SHA-256)
 js/three.min.js       Three.js r160 (vendorizado, funciona offline)
+build.js              junta fonte + CSS + JS em um único index.html
 server.js             servidor estático + salas SSE (sem dependências)
 manifest.webmanifest  PWA
 sw.js                 cache offline
 icon.svg              ícone do app
 ```
+
+### Build (arquivo único)
+
+O `index.html` da raiz é **gerado** e autocontido: leva dentro dele o CSS, o Three.js, a tela de senha e o app. Assim o deploy precisa de um arquivo só — nada de pastas `css/` e `js/` se perdendo no upload — e o mesmo arquivo abre por duplo clique, por `file://` ou enviado por WhatsApp.
+
+```bash
+node build.js
+```
+
+Edite sempre `src/index.html`, `css/app.css` e `js/*.js`; depois rode o build para atualizar o `index.html` publicado.
 
 ## Notas técnicas
 

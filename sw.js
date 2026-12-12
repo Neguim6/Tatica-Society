@@ -1,12 +1,8 @@
 'use strict';
-const CACHE = 'tatica-society-3d-v13';
+const CACHE = 'tatica-society-3d-v14';
 const SHELL = [
   './',
   'index.html',
-  'css/app.css?v=13',
-  'js/lock.js?v=13',
-  'js/app.js?v=13',
-  'js/three.min.js?v=13',
   'manifest.webmanifest',
   'icon.svg'
 ];
@@ -14,7 +10,8 @@ const SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
+      // Um arquivo ausente não pode derrubar o cache inteiro do app.
+      .then((cache) => Promise.all(SHELL.map((url) => cache.add(url).catch(() => {}))))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
