@@ -84,7 +84,7 @@ Como o app é client-side, isso protege contra leitura casual do armazenamento, 
 - **Times com nome e cor** (Taquarussu e adversário por padrão), **nome do técnico** e **editor de elenco** para numerar e nomear todo mundo.
 - **Escalação, banco e comissão técnica**: titulares em campo, reservas no banco, substituição em dois toques (Entrar → Sai) e a comissão com função e nome, tudo salvo no treino.
 - **Plano do técnico**: objetivo do esquema, força, risco, instruções por fase (construção, ataque, pressão e defesa), princípios e setas prontas que entram no quadro atual.
-- **Analisar vídeo com IA (Gemini)**: a IA identifica o esquema, posiciona os jogadores, desenha as movimentações, cria quadros animados e monta um relatório tático.
+- **Analisar vídeo com IA (Gemini)**: a IA identifica o esquema, posiciona os jogadores, desenha as movimentações, cria quadros animados e monta um relatório tático. Ao terminar, o app **monta automaticamente o plano**: tática a usar, como atacar, como defender e como pressionar, com botões para desenhar as setas no quadro.
 - **Arrastar jogadores** com o mouse ou o dedo, com nome, número, time e indicação de goleiro. As peças têm espaço mínimo garantido: ao soltar, o app afasta qualquer jogador que ficaria sobreposto.
 - **Guia para leigos**: na primeira abertura o app mostra o guia "o que cada botão faz", com explicação de cada botão, atalhos e dicas de celular. O botão **?** reabre a qualquer momento.
 - **Adicionar bola, cones e obstáculos** para estações de treino.

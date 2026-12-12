@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Arquivo gerado por node build.js em 2026-12-12.
      Edite src/index.html, css/app.css e js/*.js e rode o build de novo.
-     Fontes embutidas: css/app.css (56 kB), js/lock.js (14 kB), js/three.min.js (654 kB), js/app.js (215 kB) -->
+     Fontes embutidas: css/app.css (59 kB), js/lock.js (14 kB), js/three.min.js (654 kB), js/app.js (219 kB) -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -934,6 +934,49 @@ kbd {
 .ai-report li:last-child { margin-bottom: 0; }
 .modal-body .ai-none { margin: 0; font-size: 11px; color: var(--muted-2); }
 .modal-body .ai-coords-note { margin: 0; font-size: 10.5px; color: var(--muted-2); }
+/* plano automático montado junto com o resultado da IA */
+.ai-auto-plan {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 12px 13px; border-radius: 12px;
+  border: 1px solid rgba(255, 210, 87, 0.22);
+  background:
+    radial-gradient(320px 140px at 0% 0%, rgba(255, 210, 87, 0.09), transparent 70%),
+    rgba(255, 255, 255, 0.02);
+}
+.ai-auto-plan-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ai-auto-plan-head .plan-chip { margin-bottom: 0; }
+.ai-auto-plan-head strong { font-size: 15px; letter-spacing: -0.01em; }
+.ai-plan-style { font-size: 10.5px; font-weight: 700; color: #ffe6a0; }
+.ai-plan-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ai-plan-cards > div {
+  padding: 9px 10px; border-radius: 9px;
+  border: 1px solid var(--line); background: rgba(0, 0, 0, 0.18);
+}
+.ai-plan-cards b, .ai-plan-recs b {
+  display: block; margin-bottom: 6px; font-size: 9.5px; font-weight: 900;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold);
+}
+.ai-plan-cards ul, .ai-plan-recs ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.ai-plan-cards li, .ai-plan-recs li {
+  position: relative; padding-left: 12px;
+  font-size: 10.5px; line-height: 1.45; color: var(--muted);
+}
+.ai-plan-cards li::before, .ai-plan-recs li::before {
+  content: ''; position: absolute; left: 2px; top: 6px;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--gold);
+}
+.ai-plan-recs {
+  padding: 9px 10px; border-radius: 9px;
+  border: 1px solid rgba(60, 226, 142, 0.16); background: rgba(60, 226, 142, 0.05);
+}
+.ai-plan-recs b { color: var(--accent); }
+.ai-plan-recs li::before { background: var(--accent); }
+.ai-plan-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.ai-plan-actions .btn { flex: 1 1 auto; }
+@media (max-width: 520px) { .ai-plan-cards { grid-template-columns: 1fr; } }
 
 @media (max-width: 430px) {
   .ai-grid, .ai-report { grid-template-columns: 1fr; }
@@ -1149,6 +1192,13 @@ body.app-locked #app { filter: blur(10px) brightness(0.42); pointer-events: none
 }
 .plan-hero h4 { margin: 0 0 7px; font-size: 19px; letter-spacing: -0.02em; }
 .plan-hero p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.plan-hero .plan-style-line { margin: 0 0 7px; font-size: 11px; color: #ffe6a0; }
+.plan-hero .plan-style-line b { color: var(--gold); text-transform: uppercase; font-size: 9.5px; letter-spacing: 0.08em; }
+.plan-ai-note { padding: 12px 13px; border-radius: 12px; border: 1px solid rgba(60, 226, 142, 0.18); background: rgba(60, 226, 142, 0.05); }
+.plan-ai-note h5 { margin: 0 0 8px; font-size: 10px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.plan-ai-note b { display: block; margin: 8px 0 4px; font-size: 10px; color: var(--muted); }
+.plan-ai-note ul { margin: 0; padding-left: 15px; }
+.plan-ai-note li { font-size: 11px; line-height: 1.5; color: var(--muted); margin-bottom: 3px; }
 .plan-coach { margin-top: 13px; }
 .plan-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .plan-split > div {
@@ -4783,7 +4833,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       'Regras obrigatórias:',
       '- Coordenadas normalizadas de 0 a 1: x=0 é a meta do time da casa e x=1 é a meta do visitante; y=0 é uma lateral e y=1 é a outra. O time da casa ataca no sentido de x crescente.',
       '- Em cada quadro, exatamente 7 jogadores por time (1 goleiro + 6 na linha). "goleiro": true apenas no goleiro.',
-      '- "esquema" deve ser um destes: "2-3-1", "2-2-2", "3-2-1", "3-1-2", "1-4-1", "1-3-2", "2-1-3".',
+      '- "esquema" deve ser um destes: "2-3-1", "2-2-2", "3-2-1", "3-1-2", "1-4-1", "1-3-2", "2-1-3", "3-3-0", "1-2-1-2", "2-4-0".',
       '- "quadros": de 3 a 5, na ordem do vídeo; "tempo" em segundos.',
       '- Cada quadro pode ter de 1 a 6 setas; "estilo" é "solida" ou "tracejada"; cada seta tem de 2 a 5 pontos.',
       '- "confianca": número entre 0 e 1 conforme a clareza da imagem.',
@@ -5129,6 +5179,40 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     return '<details class="ai-coords"><summary>Coordenadas de cada quadro (0–1 e metros)</summary>' + rows + '</details>';
   }
 
+  function aiAiPlanList(items, max) {
+    const list = (Array.isArray(items) ? items : []).filter(Boolean).slice(0, max || 4);
+    if (!list.length) return '<p class="ai-none">Ajuste no treino.</p>';
+    return '<ul>' + list.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+  }
+
+  /* Plano automático montado a partir do esquema que a IA escolheu.
+     Aparece junto com o resultado da análise, sem precisar pedir. */
+  function aiAutoPlanHtml(analysis, formation) {
+    const key = FORMATIONS[formation] ? formation : board.prefs.formation;
+    const preset = FORMATIONS[key] || FORMATIONS['2-3-1'];
+    const content = planContent(key);
+    const rep = (analysis && analysis.report) || {};
+    const recs = (rep.recommendations || []).slice(0, 4);
+    return '<div class="ai-auto-plan">' +
+      '<div class="ai-auto-plan-head">' +
+        '<span class="plan-chip">Plano automático</span>' +
+        '<strong>' + esc(preset.label) + '</strong>' +
+        '<span class="ai-plan-style">' + esc(content.estilo) + '</span>' +
+      '</div>' +
+      '<div class="ai-plan-cards">' +
+        '<div><b>Como atacar</b>' + aiAiPlanList(content.fases.ataque, 3) + '</div>' +
+        '<div><b>Como defender</b>' + aiAiPlanList(content.fases.defesa, 3) + '</div>' +
+        '<div><b>Pressão e transição</b>' + aiAiPlanList(content.fases.pressao, 3) + '</div>' +
+      '</div>' +
+      (recs.length ? '<div class="ai-plan-recs"><b>Ajustes da IA para este jogo</b>' + aiAiPlanList(recs, 4) + '</div>' : '') +
+      '<div class="ai-plan-actions">' +
+        '<button class="btn btn-soft btn-xs" data-ai-plan="ataque">Plano completo</button>' +
+        '<button class="btn btn-ghost-soft btn-xs" data-ai-arrows="ataque">Setas de ataque</button>' +
+        '<button class="btn btn-ghost-soft btn-xs" data-ai-arrows="defesa">Setas de defesa</button>' +
+      '</div>' +
+    '</div>';
+  }
+
   function aiResultHtml(analysis, frames, opts) {
     opts = opts || {};
     const conf = aiConfidence(analysis);
@@ -5149,6 +5233,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       '<span>' + players + ' jogadores</span>' +
       '<span>' + arrows + ' setas</span>' +
       '</div>' +
+      aiAutoPlanHtml(analysis, analysis && analysis.formation) +
       aiReportSections(analysis) +
       aiCoordinatesHtml(frames) +
       '<p class="ai-coords-note">As mesmas coordenadas também podem ser baixadas no arquivo JSON.</p>' +
@@ -5208,6 +5293,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     toast('Coordenadas exportadas em JSON');
   }
 
+  function mountAiReportActions(body) {
+    const planBtn = body.querySelector('[data-ai-plan]');
+    if (planBtn) planBtn.addEventListener('click', () => openTacticalPlan(planBtn.dataset.aiPlan || 'ataque'));
+    $$('[data-ai-arrows]', body).forEach((btn) => {
+      btn.addEventListener('click', () => applyPlanPhase(btn.dataset.aiArrows));
+    });
+  }
+
   function showAiResult(result, runToken) {
     if (!currentModal || currentModal.token !== runToken) {
       toast('Análise aplicada ao quadro · ' + result.frames.length + ' quadros', 'success', 4200);
@@ -5219,6 +5312,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (done) done.addEventListener('click', closeModal);
       const json = body.querySelector('[data-ai-json]');
       if (json) json.addEventListener('click', () => exportAiAnalysis(result.analysis, result.frames));
+      mountAiReportActions(body);
     });
     if (currentModal) {
       currentModal.kind = 'ai';
@@ -5251,6 +5345,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         if (done) done.addEventListener('click', closeModal);
         const json = body.querySelector('[data-ai-json]');
         if (json) json.addEventListener('click', () => exportAiAnalysis(a, board.frames));
+        mountAiReportActions(body);
       });
   }
 
@@ -5311,9 +5406,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       const result = normalizeAiResult(parsed);
       ai.busy = false;
       applyAiResult(result);
-      setAiProgress(100, 'Análise aplicada ao quadro');
+      setAiProgress(100, 'Análise aplicada · plano de ataque e defesa pronto');
       showAiResult(result, token);
-      toast('Análise aplicada · ' + result.frames.length + ' quadros', 'success', 4200);
+      toast('Análise aplicada · tática, ataque e defesa montados automaticamente', 'success', 4600);
     } catch (err) {
       ai.busy = false;
       if (btn) btn.disabled = false;
@@ -5994,39 +6089,64 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   const PLAN_IDEAS = {
     '2-3-1': {
+      estilo: 'Equilibrado · jogo de meio',
       objetivo: 'Dominar o meio com três homens, dar amplitude à saída e atacar com um 9 de referência cercado pela chegada dos meias.',
       forca: 'Superioridade no meio e equilíbrio para atacar e defender sem mudar o desenho.',
       risco: 'Se os alas do adversário subirem, a dupla de zaga fica exposta nas costas dos meias.'
     },
     '2-2-2': {
+      estilo: 'Pressão alta · transição rápida',
       objetivo: 'Pressionar em duplas, recuperar a bola alto e atacar rápido com dois homens na frente.',
       forca: 'Pressão organizada e transição curta até o gol.',
       risco: 'O corredor central fica aberto se as duplas não se conectarem.'
     },
     '3-2-1': {
+      estilo: 'Defensivo · transição',
       objetivo: 'Proteger o centro com três zagueiros, usar dois volantes para conter e sair em transição com o atacante.',
       forca: 'Solidez defensiva e proteção da entrada da área.',
       risco: 'Pouca gente na criação: se o 9 não segura a bola, o time fica preso.'
     },
     '3-1-2': {
+      estilo: 'Compacto · contra-ataque',
       objetivo: 'Ser compacto atrás, ter um volante de contenção e soltar dois atacantes nos espaços.',
       forca: 'Boa cobertura central com transições verticais.',
       risco: 'O volante isolado pode ser sobrecarregado: os atacantes precisam recompor.'
     },
     '1-4-1': {
+      estilo: 'Bloco baixo · contra-ataque',
       objetivo: 'Defender em bloco baixo, fechar os corredores e explorar o contra-ataque com o homem de frente.',
       forca: 'Bloqueio do centro e proteção da área em superioridade.',
       risco: 'Cede campo e bola: a saída precisa ser direta e segura.'
     },
     '1-3-2': {
+      estilo: 'Posse de bola · paciência',
       objetivo: 'Ter a bola, circular com paciência e criar superioridade no meio com três homens.',
       forca: 'Controle de jogo e posse no campo do adversário.',
       risco: 'Vulnerável nas costas do zagueiro único em perdas rápidas.'
     },
     '2-1-3': {
+      estilo: 'Pressão alta · volume ofensivo',
       objetivo: 'Pressionar alto com trio de ataque, recuperar perto do gol e manter dois zagueiros na cobertura.',
       forca: 'Pressão sufocante e volume de finalizações.',
       risco: 'Espaço nas costas da primeira linha e no lado oposto da pressão.'
+    },
+    '3-3-0': {
+      estilo: 'Bloco alto · marcação no campo adversário',
+      objetivo: 'Subir a linha inteira, marcar no campo do adversário e sufocar a saída com três homens atrás e três na frente.',
+      forca: 'Recupera a bola perto do gol e mantém pressão constante.',
+      risco: 'Se a primeira linha for vencida, sobra muito espaço nas costas dos três zagueiros.'
+    },
+    '1-2-1-2': {
+      estilo: 'Losango · superioridade no meio',
+      objetivo: 'Formar o losango no meio, ter superioridade por dentro e atacar com dois homens na frente.',
+      forca: 'Controle do corredor central e muitas linhas de passe curtas.',
+      risco: 'As laterais ficam abertas: os meias precisam deslizar e cobrir os corredores.'
+    },
+    '2-4-0': {
+      estilo: 'Falso 9 · posse e mobilidade',
+      objetivo: 'Jogar sem homem fixo na frente, com um falso 9 descendo para receber e quatro homens chegando de trás.',
+      forca: 'Superioridade na criação e dificuldade para o adversário marcar referência.',
+      risco: 'Sem profundidade fixa, o ataque pode ficar lento e previsível na frente.'
     }
   };
 
@@ -6048,6 +6168,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     const counts = planLines(preset).map((l) => l.length);
     const idea = PLAN_IDEAS[formation] || PLAN_IDEAS['2-3-1'];
     return {
+      estilo: idea.estilo || 'Equilibrado',
       objetivo: idea.objetivo,
       forca: idea.forca,
       risco: idea.risco,
@@ -6182,7 +6303,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (staffList.length) {
       lines.push('Comissão técnica: ' + staffList.map((s) => s.role + ': ' + s.name).join(' · '));
     }
-    lines.push('', 'Objetivo: ' + content.objetivo, 'Força: ' + content.forca, 'Risco: ' + content.risco);
+    lines.push('', 'Tática: ' + (content.estilo || 'Equilibrado'), 'Objetivo: ' + content.objetivo, 'Força: ' + content.forca, 'Risco: ' + content.risco);
     PLAN_PHASES.forEach((p) => {
       lines.push('', p.label.toUpperCase() + ' (' + p.hint + ')');
       (content.fases[p.key] || []).forEach((t) => lines.push('• ' + t));
@@ -6198,12 +6319,16 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     const formation = board.prefs.formation;
     const preset = FORMATIONS[formation] || FORMATIONS['2-3-1'];
     const content = planContent(formation);
+    const rep = (board.analysis && board.analysis.report) || {};
+    const aiRecs = Array.isArray(rep.recommendations) ? rep.recommendations.filter(Boolean).slice(0, 5) : [];
+    const aiRisks = Array.isArray(rep.risks) ? rep.risks.filter(Boolean).slice(0, 3) : [];
     let phase = initialPhase || 'construcao';
     const html =
       '<div class="plan-view">' +
         '<div class="plan-hero">' +
           '<span class="plan-chip">Plano do técnico</span>' +
           '<h4>' + esc(preset.label) + '</h4>' +
+          '<p class="plan-style-line"><b>Tática:</b> ' + esc(content.estilo) + '</p>' +
           '<p>' + esc(content.objetivo) + '</p>' +
           '<label class="field-label plan-coach">Nome do técnico' +
             '<input id="plan-coach" type="text" maxlength="40" placeholder="Ex.: Professor Ricardo" value="' + esc(board.coach || '') + '" autocomplete="off" />' +
@@ -6213,6 +6338,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
           '<div><b>Força do desenho</b><p>' + esc(content.forca) + '</p></div>' +
           '<div><b>Risco a cobrir</b><p>' + esc(content.risco) + '</p></div>' +
         '</div>' +
+        (aiRecs.length || aiRisks.length ? '<div class="plan-ai-note">' +
+          '<h5>Leitura da IA para este jogo</h5>' +
+          (aiRecs.length ? '<b>Recomendações</b><ul>' + aiRecs.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') +
+          (aiRisks.length ? '<b>Riscos apontados</b><ul>' + aiRisks.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') +
+        '</div>' : '') +
         '<div class="seg plan-seg" id="plan-phases">' +
           PLAN_PHASES.map((p) => '<button type="button" data-phase="' + p.key + '">' + esc(p.label) + '</button>').join('') +
         '</div>' +
@@ -6847,7 +6977,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       ['<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>', 'Meus treinos', 'Abre a lista de treinos salvos: abrir, duplicar, renomear ou excluir.'],
       ['<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/>', 'Exportar', 'Gera uma imagem PNG (para WhatsApp), um arquivo JSON (backup) ou o plano em texto.'],
       ['<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.6c2.8.2 5 2.1 5.5 5.4"/>', 'Ao vivo', 'Mostra a mesma prancheta em dois aparelhos ao mesmo tempo (precisa do servidor ligado).'],
-      ['<path d="m12 3 1.8 4.9L19 10l-5.2 2.1L12 17l-1.8-4.9L5 10l5.2-2.1Z"/>', 'Analisar vídeo (IA)', 'Manda quadros do vídeo para o Gemini e recebe o esquema, as setas e um relatório. A chave fica guardada no aparelho e volta sozinha.'],
+      ['<path d="m12 3 1.8 4.9L19 10l-5.2 2.1L12 17l-1.8-4.9L5 10l5.2-2.1Z"/>', 'Analisar vídeo (IA)', 'Manda quadros do vídeo para o Gemini e já monta a tática, como atacar e como defender. A chave fica guardada no aparelho.'],
       ['<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>', 'Apresentar', 'Tela cheia, só o campo: ideal para mostrar na TV ou no telão do vestiário.'],
       ['<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/>', 'Ajuda (?)', 'Abre este guia com a explicação de cada botão.'],
       ['<path d="M4 7h16M4 12h16M4 17h16"/>', 'Menu (☰)', 'Novo treino com o time ou vazio, importar JSON, desfazer e bloquear o app.']
