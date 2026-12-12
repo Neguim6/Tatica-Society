@@ -1,2 +1,153 @@
-# Tatica-Society
-Tatica Society
+# Tática Society 3D
+
+Prancheta tática **em 3D** para society 7 (1 goleiro + 6), feita para funcionar no **computador e no celular** (mouse, toque, pinça e tela cheia). Reúne, em um único app, as melhores ideias de quatro pranchetas open source:
+
+| Referência | O que foi incorporado |
+| --- | --- |
+| **hnkatze/TacticBoard** | Campo society nas proporções corretas (60 × 40 m), jogadores arrastáveis com número e nome, setas sólidas e tracejadas, salvamento no navegador e exportação em imagem. |
+| **gljubojevic/tactics-board** | Animação por quadros-chave, cones e obstáculos, salvamento/abertura em JSON e exportação PNG. |
+| **Jorgardos-Tactics-Board** | Animações fluidas de movimentação com interpolação suave, velocidade ajustável e arquivos leves para compartilhar com a equipe. |
+| **spyderkam/Tactics-Board** | Colaboração em tempo real: várias pessoas veem as peças e a movimentação simultaneamente, usando o servidor local incluído. |
+
+## Como rodar
+
+### Opção 1 — servidor local (recomendado, ativa colaboração)
+
+```bash
+node server.js
+```
+
+Abra `http://localhost:8080`.
+
+Para usar no celular, prefira o **GitHub Pages** (HTTPS) ou um túnel HTTPS. O endereço de rede local `http://192.168.0.10:8080` **não** é considerado uma página segura pelo navegador, então a senha (PBKDF2) e a criptografia AES-GCM não funcionam nele. Se a página não abrir, libere a porta 8080 no firewall do Windows.
+
+Também é possível definir outra porta:
+
+```bash
+set PORT=3000 && node server.js     # Windows (cmd)
+$env:PORT=3000; node server.js      # PowerShell
+PORT=3000 node server.js            # macOS / Linux
+```
+
+### Opção 2 — abrir direto
+
+Dê dois cliques em `index.html`. No computador, tudo funciona (3D, salvar, exportar, animar), exceto a colaboração ao vivo, que precisa do `server.js`. Em celulares, abrir uma pasta local pelo navegador é limitado: a criptografia e o PWA podem não funcionar, então use o GitHub Pages.
+
+### Opção 3 — celular (recomendado)
+
+1. Publique no GitHub Pages seguindo a seção abaixo.
+2. Abra o endereço `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/` no celular.
+3. No menu do navegador, escolha **Adicionar à tela inicial** / **Instalar aplicativo**.
+4. Depois da primeira carga, o app funciona offline pelo service worker.
+
+Alternativa sem GitHub: mantenha o `server.js` rodando no computador e exponha por um túnel HTTPS, por exemplo `cloudflared tunnel --url http://localhost:8080`. Abra no celular o endereço `https://…` gerado pelo túnel. Copiar apenas a pasta para o celular **não** é recomendado.
+
+### Instalar como aplicativo (PWA)
+
+Servindo por `http://localhost` ou HTTPS, o navegador oferece **"Instalar aplicativo"**. O service worker mantém o app disponível offline depois da primeira visita.
+
+### Publicar no GitHub Pages
+
+O app é 100% estático e já vem com um workflow pronto em `.github/workflows/pages.yml`.
+
+1. Crie um repositório no GitHub e envie esta pasta (o `.github` inclusive).
+2. No repositório, abra **Settings → Pages** e escolha **Source: GitHub Actions**.
+3. Faça um `push` na branch `main`. O workflow **Publicar no GitHub Pages** monta e publica o site.
+4. O endereço fica no formato `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/`.
+
+O service worker e o PWA continuam funcionando no Pages porque o site é servido por HTTPS. A colaboração ao vivo (`server.js` + SSE) não roda no Pages; para usá-la, rode o servidor localmente ou publique o `server.js` em um serviço Node.
+
+Se o repositório for público, qualquer pessoa vê o código e o hash da senha de abertura. O app foi feito para uso pessoal/comissão: não publique dados sensíveis no repositório. Para GitHub Pages em repositório privado, é necessário um plano GitHub compatível.
+
+### Senha de acesso
+
+Ao abrir, o app pede uma senha antes de carregar a prancheta. A senha não fica gravada em texto: `js/lock.js` guarda apenas um hash **PBKDF2-SHA-256** com salt. A liberação vale para a aba atual; ao fechar a aba ou usar **Menu → Bloquear app**, a senha é pedida novamente.
+
+Como o app roda inteiramente no navegador, essa senha é uma barreira de **acesso casual**. Ela não impede alguém com acesso ao código-fonte e ao devtools de alterar a verificação. Para proteção real contra terceiros, use um backend com autenticação.
+
+A senha também protege a chave do Gemini: ao clicar no **olho**, o app pede a senha e só então revela a chave. Ao marcar **Lembrar a chave**, ela é cifrada com **AES-256-GCM** e a chave de criptografia é derivada da senha por PBKDF2-SHA-256. Ao recarregar a página, a sessão continua aberta, mas a chave salva só é liberada quando a senha é digitada novamente no prompt do olho.
+
+Se a senha do app for alterada no código, as chaves já salvas em AES-GCM deixam de abrir: use **Limpar chave** e salve a chave de novo.
+
+## O que dá para fazer
+
+- **Campo society 3D** com gramado texturizado, faixas de corte, linhas oficiais, traves e placas.
+- **Esquemas táticos profissionais** para society 7 (1 goleiro + 6): 2-3-1, 2-2-2, 3-2-1, 3-1-2, 1-4-1, 1-3-2 e 2-1-3, com aplicação automática nos dois times.
+- **Cores dos times personalizáveis**, **nome do técnico** e **editor de elenco** para nomear e numerar todos os jogadores de uma vez.
+- **Plano do técnico**: objetivo do esquema, força, risco, instruções por fase (construção, ataque, pressão e defesa), princípios e setas prontas que entram no quadro atual.
+- **Analisar vídeo com IA (Gemini)**: a IA identifica o esquema, posiciona os jogadores, desenha as movimentações, cria quadros animados e monta um relatório tático.
+- **Arrastar jogadores** com o mouse ou o dedo, com nome, número, time e indicação de goleiro.
+- **Adicionar bola, cones e obstáculos** para estações de treino.
+- **Desenhar movimentações** com setas sólidas ou tracejadas à mão livre.
+- **Animar jogadas** com quadros-chave: capture a formação, mova os jogadores, capture de novo e use o play. A câmera continua livre durante a animação.
+- **Câmeras**: vista 3D, vista tática e vista de topo. Arraste o fundo para orbitar, use a roda ou a pinça para zoom.
+- **Salvar treinos** no navegador, exportar/importar **JSON** e gerar **PNG em alta resolução** com o nome do treino e do técnico.
+- **Apresentação** em tela cheia para mostrar à equipe.
+- **Ao vivo**: crie uma sala, copie o link e edite junto com a comissão técnica.
+- **Desfazer/refazer**, atalhos de teclado, tema dia/noite, sombras e nomes opcionais.
+
+## Análise de vídeo com IA
+
+1. Acesse [aistudio.google.com/apikey](https://aistudio.google.com/apikey) e entre com sua conta Google.
+2. Aceite os termos. O AI Studio cria um projeto padrão automaticamente; se você já usa Google Cloud, importe o projeto em **Dashboard → Projects → Import projects**.
+3. Clique em **Create API key** (Criar chave de API), copie a chave gerada e trate como senha. Desde 28/05/2026 as chaves novas são chaves de autorização; chaves padrão sem restrição são recusadas pela API. Se uma chave antiga estiver bloqueada ou dormente, gere uma nova.
+4. No app, toque em **Analisar vídeo** (barra superior, menu ou cartão “Times e esquema”).
+5. Na janela **Análise de vídeo com IA**, cole a chave no campo **Chave da API Gemini**. Escolha o vídeo e toque em **Analisar vídeo com IA**.
+6. A IA devolve o esquema, as posições dos dois times, a bola, as setas, de 3 a 5 quadros animados e um relatório com pontos fortes, riscos, recomendações e linhas de passe. O relatório também lista as coordenadas de cada jogador e da bola em 0–1 e em metros.
+7. Use **Exportar coordenadas (JSON)** para baixar todas as posições em coordenadas normalizadas (0–1) e em metros (campo de 60 × 40 m), além das setas.
+
+O modelo padrão é `gemini-4-hydrogen`. No campo **Modelo Gemini** você pode trocar por `gemini-4-neon`, `gemini-4-carbon`, `gemini-3.8-flash` ou `gemini-3.5-flash-lite`. Modelos antigos como `gemini-2.0-flash` foram desligados; `gemini-2.5-flash` e `gemini-2.5-pro` estão descontinuados e redirecionam para os substitutos atuais.
+
+Se aparecer **“Modelo não encontrado (…)”**, confira se o campo **Modelo Gemini** mostra `gemini-4-hydrogen`. O app converte automaticamente modelos antigos salvos, mas uma versão antiga em cache pode continuar aparecendo: recarregue com `Ctrl+Shift+R` (ou feche e abra o app duas vezes no celular). Em um app instalado, também vale limpar os dados do site. Se o erro continuar com `gemini-4-hydrogen`, tente `gemini-3.8-flash` ou `gemini-3.5-flash-lite` — a disponibilidade pode variar conforme a chave e a cota.
+
+A chave aparece sempre mascarada. O botão de olho pede a senha do app antes de revelar. Por padrão ela **não é salva**; se você marcar “Lembrar a chave”, ela é cifrada com **AES-256-GCM** usando uma chave derivada da senha do app por **PBKDF2-SHA-256** (210 mil iterações) e guardada no `localStorage`. Sem a senha, o conteúdo salvo não é legível. Chaves antigas gravadas em XOR são migradas automaticamente para AES-GCM na primeira vez que a senha está disponível na aba. Ainda assim, como o app é client-side, alguém com controle total do aparelho e do código pode contornar a interface; para segurança máxima, use uma chave restrita no Google AI Studio e clique em **Limpar chave** ao terminar. Se a chave vazar, revogue-a no AI Studio e crie outra.
+
+O vídeo completo não é enviado: apenas os quadros escolhidos vão para o Google Gemini. É necessário estar conectado à internet e, de preferência, rodar o app por `http://localhost:8080`. A análise cria quadros novos e substitui os quadros atuais do treino; use `Ctrl+Z` para desfazer. Nenhum esquema é “infalível”: a IA gera uma sugestão profissional e você pode ajustar tudo no campo.
+
+## Atalhos
+
+| Tecla | Ação |
+| --- | --- |
+| `V` | Selecionar / mover |
+| `A` | Seta sólida |
+| `D` | Seta tracejada |
+| `E` | Borracha |
+| `Espaço` | Reproduzir / parar |
+| `Del` | Remover seleção |
+| `Ctrl+Z` | Desfazer |
+| `Ctrl+Shift+Z` / `Ctrl+Y` | Refazer |
+| `Ctrl+S` | Salvar |
+| `Esc` | Fechar modal / sair da apresentação |
+| `+` / `-` | Zoom |
+
+## Celular
+
+- Um dedo no fundo gira a câmera; dois dedos fazem zoom; toque direto no jogador para arrastar.
+- A barra de ferramentas fica na parte inferior, com rolagem horizontal.
+- O painel de propriedades abre pelo botão de ajustes (engrenagem) ou pelo selo de seleção.
+- Para mais conforto, use o aparelho na horizontal. O app também se adapta à vertical.
+- Em **Modo apresentação**, a interface some e sobram apenas os controles de reprodução, câmera e saída.
+
+## Estrutura
+
+```
+index.html            interface
+css/app.css           estilos responsivos
+js/app.js             estado, cena 3D, animação, exportação, colaboração e análise de vídeo com IA
+js/lock.js            tela de senha (hash PBKDF2-SHA-256)
+js/three.min.js       Three.js r160 (vendorizado, funciona offline)
+server.js             servidor estático + salas SSE (sem dependências)
+manifest.webmanifest  PWA
+sw.js                 cache offline
+icon.svg              ícone do app
+```
+
+## Notas técnicas
+
+- A cena usa **Three.js** com sombras, texturas geradas em canvas e tokens 3D com nome/número. Nada de imagens externas.
+- A animação interpola posições entre quadros e faz crossfade das setas. A duração é ajustável em 0,5×, 1×, 1,5× e 2×.
+- O salvamento usa `localStorage`; o JSON é a fonte portátil para backup e envio.
+- A colaboração usa **Server-Sent Events** (`/api/room/:codigo/stream`) e `POST` de estado. O servidor guarda o último estado da sala em memória; salas vazias expiram em 2 h.
+- O PNG é renderizado em resolução ampliada e recebe uma tarja com o nome do treino e a data.
+- A análise de vídeo usa a API `generateContent` do Google Gemini com os quadros extraídos em canvas. A resposta é validada e convertida para o mesmo formato de quadro do app (jogadores, bola e setas).
+- Para trocar as cores dos times, use o cartão **Times e esquema** no painel. Para mudar o tamanho do campo, edite `FIELD` (as marcações do gramado se ajustam).

@@ -1,0 +1,21 @@
+{
+  "name": "Tática Society 3D",
+  "short_name": "Tática 3D",
+  "description": "Prancheta tática 3D para society 7 (1 goleiro + 6): jogadores arrastáveis, setas, animações por quadros, cones, exportação e colaboração ao vivo.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06110c",
+  "theme_color": "#07130d",
+  "categories": ["sports", "productivity", "graphics"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

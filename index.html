@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#07130d" />
+  <meta name="description" content="Prancheta tática 3D para society 7 (1 goleiro + 6): posicione jogadores, desenhe movimentações, anime jogadas e exporte tudo." />
+  <title>Tática Society 3D — Prancheta tática</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="css/app.css?v=13" />
+</head>
+<body>
+  <!-- ══════════════ BLOQUEIO DE ACESSO ══════════════ -->
+  <div id="app-lock" class="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+    <div class="lock-card">
+      <div class="lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.1" fill="currentColor" stroke="none"/><path d="M12 16.1v1.8"/></svg>
+      </div>
+      <span class="lock-kicker">Acesso protegido</span>
+      <h2 id="lock-title">Tática <span>Society</span> 3D</h2>
+      <p class="lock-intro">Digite a senha para abrir a prancheta tática.</p>
+      <form id="lock-form" class="lock-form" novalidate>
+        <label class="field-label" for="lock-password">Senha de acesso</label>
+        <span class="key-field lock-field">
+          <input id="lock-password" type="password" placeholder="Sua senha" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" />
+          <button type="button" class="key-toggle" id="lock-eye" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha">
+            <svg class="eye-open" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-off" viewBox="0 0 24 24" hidden><path d="m3 3 18 18"/><path d="M10.6 6.2A9.7 9.7 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 3.7"/><path d="M6.1 6.1A17 17 0 0 0 2 12s3.5 6 10 6a9.6 9.6 0 0 0 3.9-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+          </button>
+        </span>
+        <p id="lock-error" class="lock-error" role="alert" hidden></p>
+        <button type="submit" id="lock-submit" class="btn btn-primary full lock-submit">Abrir prancheta</button>
+      </form>
+      <p class="lock-foot">A senha é conferida no seu aparelho por hash. Nada é enviado para servidores.</p>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- ══════════════ TOP BAR ══════════════ -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="3" y="9" width="42" height="30" rx="5" fill="url(#lgA)"/>
+            <rect x="3" y="9" width="42" height="30" rx="5" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>
+            <path d="M24 9v30" stroke="rgba(255,255,255,.75)" stroke-width="1.6"/>
+            <circle cx="24" cy="24" r="5.2" stroke="rgba(255,255,255,.75)" stroke-width="1.6"/>
+            <circle cx="17" cy="24" r="2.1" fill="#b6f7d3"/>
+            <circle cx="31" cy="24" r="2.1" fill="#b6f7d3"/>
+            <path d="M8 16h4v16H8M40 16h-4v16h4" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>
+            <defs>
+              <linearGradient id="lgA" x1="3" y1="9" x2="45" y2="39" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#39e08d"/><stop offset="1" stop-color="#0f8f56"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-line">
+            <h1>Tática <span>Society</span></h1>
+            <span class="pill-3d">3D</span>
+          </div>
+          <input id="board-title" class="board-title" value="Saída de bola" maxlength="48" aria-label="Nome do treino" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-undo" class="icon-btn desktop-only" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">
+          <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 1 1 0 14H8"/></svg>
+        </button>
+        <button id="btn-redo" class="icon-btn desktop-only" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer">
+          <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a7 7 0 1 0 0 14h5"/></svg>
+        </button>
+        <span class="top-divider desktop-only"></span>
+        <button id="btn-save" class="btn btn-primary" title="Salvar no navegador (Ctrl+S)">
+          <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+          <span>Salvar</span>
+        </button>
+        <button id="btn-library" class="btn desktop-only" title="Meus treinos">
+          <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          <span>Meus treinos</span>
+        </button>
+        <button id="btn-export" class="btn desktop-only" title="Exportar imagem ou arquivo">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>
+          <span>Exportar</span>
+        </button>
+        <button id="btn-collab" class="btn desktop-only" title="Colaboração ao vivo">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.6c2.8.2 5 2.1 5.5 5.4"/></svg>
+          <span>Ao vivo</span>
+        </button>
+        <button id="btn-ai" class="btn desktop-only" title="Analisar vídeo com IA">
+          <svg viewBox="0 0 24 24"><path d="m12 3 1.8 4.9L19 10l-5.2 2.1L12 17l-1.8-4.9L5 10l5.2-2.1Z"/><path d="M18.6 16.2 19.4 18l1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8Z"/></svg>
+          <span>Analisar vídeo</span>
+        </button>
+        <button id="btn-present" class="icon-btn desktop-only" title="Modo apresentação" aria-label="Modo apresentação">
+          <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        </button>
+        <button id="btn-help" class="icon-btn" title="Ajuda e atalhos" aria-label="Ajuda">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button id="btn-menu" class="icon-btn menu-btn" title="Menu" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+
+      <div id="menu-popover" class="menu-popover" hidden>
+        <button data-menu="library"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Meus treinos</button>
+        <button data-menu="export"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Exportar</button>
+        <button data-menu="ai"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 4.9L19 10l-5.2 2.1L12 17l-1.8-4.9L5 10l5.2-2.1Z"/><path d="M18.6 16.2 19.4 18l1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8Z"/></svg>Analisar vídeo (IA)</button>
+        <button data-menu="collab"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.6c2.8.2 5 2.1 5.5 5.4"/></svg>Ao vivo</button>
+        <button data-menu="present"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Apresentar</button>
+        <button data-menu="plan"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 5h11l-2 3 2 3H4"/><path d="M20 5v14"/></svg>Plano do técnico</button>
+        <button data-menu="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>Ajuda e atalhos</button>
+        <button data-menu="lock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.1" fill="currentColor" stroke="none"/><path d="M12 16.1v1.8"/></svg>Bloquear app</button>
+        <span class="menu-sep"></span>
+        <button data-menu="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo treino</button>
+        <button data-menu="import"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M4 4v3h16V4"/></svg>Importar JSON</button>
+        <button data-menu="undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 1 1 0 14H8"/></svg>Desfazer</button>
+      </div>
+    </header>
+
+    <!-- ══════════════ WORKSPACE ══════════════ -->
+    <main class="workspace">
+      <div id="viewport" class="viewport">
+        <canvas id="scene" aria-label="Campo tático 3D"></canvas>
+
+        <div class="field-vignette" aria-hidden="true"></div>
+
+        <!-- floating tool rail -->
+        <nav id="tool-rail" class="tool-rail" aria-label="Ferramentas">
+          <button class="tool" data-tool="select" title="Selecionar e mover (V)" aria-label="Selecionar e mover">
+            <svg viewBox="0 0 24 24"><path d="M4 3.5 20 12l-7.2 1.5L9.5 21Z"/></svg>
+          </button>
+          <span class="tool-sep"></span>
+          <button class="tool" data-tool="home" title="Adicionar jogador — Casa" aria-label="Adicionar jogador Casa">
+            <span class="tool-shirt home"></span>
+          </button>
+          <button class="tool" data-tool="away" title="Adicionar jogador — Visitante" aria-label="Adicionar jogador Visitante">
+            <span class="tool-shirt away"></span>
+          </button>
+          <button class="tool" data-tool="ball" title="Adicionar bola" aria-label="Adicionar bola">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 8 3.2 2.3-1.2 3.7h-4L8.8 10.3Z"/><path d="M12 3v3.4M20.2 9l-3.2 1.6M17.4 19.5l-1.2-3.5M6.6 19.5l1.2-3.5M3.8 9l3.2 1.6"/></svg>
+          </button>
+          <button class="tool" data-tool="cone" title="Adicionar cone" aria-label="Adicionar cone">
+            <svg viewBox="0 0 24 24"><path d="M9 4h6l5 16H4Z"/><path d="M7.2 13h9.6"/></svg>
+          </button>
+          <button class="tool" data-tool="obstacle" title="Adicionar obstáculo / barreira" aria-label="Adicionar obstáculo">
+            <svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="1.4"/><path d="M7 9v6M11 9v6M15 9v6M19 9v6"/></svg>
+          </button>
+          <span class="tool-sep"></span>
+          <button class="tool" data-tool="arrow" title="Seta de movimentação sólida (A)" aria-label="Seta sólida">
+            <svg viewBox="0 0 24 24"><path d="M4 18C4 10 10 6 19 6"/><path d="m14.5 3 5 3-3 5"/></svg>
+          </button>
+          <button class="tool" data-tool="arrow-dashed" title="Seta de movimentação tracejada (D)" aria-label="Seta tracejada">
+            <svg viewBox="0 0 24 24"><path d="M4 18Q4 9 9.5 7.5" stroke-dasharray="3 3"/><path d="M12 6.7c3-1 6-.7 7 .3" stroke-dasharray="3 3"/><path d="m14.5 3 5 3-3 5"/></svg>
+          </button>
+          <button class="tool" data-tool="erase" title="Borracha — toque em um item (E)" aria-label="Borracha">
+            <svg viewBox="0 0 24 24"><path d="m4 16 8.5-8.5a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L15 19H8Z"/><path d="M9.5 10.5 15 16"/><path d="M8 19h12"/></svg>
+          </button>
+          <span class="tool-sep"></span>
+          <button class="tool" data-action="camera" title="Alternar vista tática / 3D" aria-label="Alternar câmera">
+            <svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+          </button>
+          <button class="tool" data-action="panel" title="Ajustes e propriedades" aria-label="Painel de ajustes">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          </button>
+        </nav>
+
+        <!-- floating selection hint -->
+        <button id="selection-pill" class="selection-pill" hidden>
+          <span class="dot"></span>
+          <span id="selection-pill-label">Jogador</span>
+          <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+
+        <div class="hud-right">
+          <div id="live-badge" class="live-badge" hidden>
+            <span class="live-dot"></span><span id="live-label">Ao vivo</span>
+          </div>
+          <div class="camera-hint" id="camera-hint">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg>
+            Arraste o fundo para girar · pinça para zoom
+          </div>
+        </div>
+
+        <div id="play-hud" class="play-hud" hidden>
+          <div class="play-hud-inner">
+            <span class="rec-dot"></span>
+            <span id="play-hud-label">Reproduzindo jogada</span>
+            <button id="btn-stop-play" class="hud-btn" title="Parar">
+              <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+              Parar
+            </button>
+          </div>
+        </div>
+
+        <div id="present-controls" class="present-controls" hidden>
+          <button id="present-play" class="hud-btn solid"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></svg><span>Reproduzir</span></button>
+          <button id="present-cam" class="hud-btn"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>Vista</button>
+          <button id="present-exit" class="hud-btn"><svg viewBox="0 0 24 24"><path d="M9 3H4v5M15 3h5v5M9 21H4v-5M15 21h5v-5"/></svg>Sair</button>
+        </div>
+      </div>
+
+      <!-- ══════════════ SIDE PANEL ══════════════ -->
+      <aside id="panel" class="side-panel" aria-label="Propriedades e ajustes">
+        <div class="panel-head">
+          <h2>Painel</h2>
+          <button id="panel-close" class="icon-btn panel-close" title="Fechar" aria-label="Fechar painel">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <section id="selection-card" class="card selection-card">
+          <div id="selection-empty">
+            <h3>Seleção</h3>
+            <p class="muted">Toque em um jogador ou item para editar. Arraste os jogadores pelo campo.</p>
+            <div class="quick-actions">
+              <button class="btn btn-soft" data-quick="capture"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Capturar quadro</button>
+              <button class="btn btn-soft" data-quick="clear-arrows"><svg viewBox="0 0 24 24"><path d="m4 16 8.5-8.5a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L15 19H8Z"/><path d="M8 19h12"/></svg>Limpar setas</button>
+            </div>
+          </div>
+          <div id="selection-player" hidden>
+            <div class="selection-title">
+              <span id="sel-number-badge" class="number-badge">10</span>
+              <div>
+                <strong id="sel-team-label">Casa</strong>
+                <span class="muted small">jogador</span>
+              </div>
+            </div>
+            <label class="field-label">Nome
+              <input id="sel-name" type="text" maxlength="18" placeholder="Nome do jogador" />
+            </label>
+            <div class="two-cols">
+              <label class="field-label">Número
+                <input id="sel-number" type="number" min="1" max="99" inputmode="numeric" />
+              </label>
+              <label class="field-label">Time
+                <select id="sel-team">
+                  <option value="home">Casa</option>
+                  <option value="away">Visitante</option>
+                </select>
+              </label>
+            </div>
+            <label class="check-row">
+              <input id="sel-gk" type="checkbox" />
+              <span>Goleiro</span>
+            </label>
+            <div class="row-btns">
+              <button class="btn btn-soft" id="sel-duplicate"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Duplicar</button>
+              <button class="btn btn-danger-soft" id="sel-delete"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>Remover</button>
+            </div>
+          </div>
+          <div id="selection-item" hidden>
+            <div class="selection-title">
+              <span id="sel-item-badge" class="number-badge item">●</span>
+              <div>
+                <strong id="sel-item-label">Bola</strong>
+                <span class="muted small">objeto</span>
+              </div>
+            </div>
+            <div class="row-btns">
+              <button class="btn btn-soft" id="item-rotate" hidden><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>Girar 90°</button>
+              <button class="btn btn-danger-soft" id="item-delete"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>Remover</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card team-card">
+          <h3>Times e esquema</h3>
+          <label class="field-label">Nome do técnico
+            <input id="coach-name" type="text" maxlength="40" placeholder="Ex.: Professor Ricardo" autocomplete="off" />
+          </label>
+          <div class="team-color-row">
+            <label class="team-color" title="Cor do time Casa">
+              <input id="team-color-home" type="color" data-team-color="home" value="#3b82f6" aria-label="Cor do time Casa" />
+              <span class="team-swatch" data-swatch="home"></span>
+              <span>Casa</span>
+            </label>
+            <label class="team-color" title="Cor do time Visitante">
+              <input id="team-color-away" type="color" data-team-color="away" value="#ff4d5e" aria-label="Cor do time Visitante" />
+              <span class="team-swatch" data-swatch="away"></span>
+              <span>Visitante</span>
+            </label>
+          </div>
+          <label class="field-label">Esquema tático profissional
+            <select id="formation-select"></select>
+          </label>
+          <p class="formation-hint" id="formation-hint"></p>
+          <button class="btn btn-soft full" id="btn-apply-formation">
+            <svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20V9M12 20V4M17 20v-7"/></svg>Aplicar esquema
+          </button>
+          <button class="btn btn-ghost-soft full" id="btn-roster">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M17 8h4M17 12h4M17 16h4"/></svg>Editar nomes do elenco
+          </button>
+          <button class="btn btn-gold-soft full" id="btn-plan">
+            <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 5h11l-2 3 2 3H4"/><path d="M20 5v14"/></svg>Plano do técnico
+          </button>
+          <button class="btn btn-primary full" data-open-ai>
+            <svg viewBox="0 0 24 24"><path d="m12 3 1.8 4.9L19 10l-5.2 2.1L12 17l-1.8-4.9L5 10l5.2-2.1Z"/><path d="M18.6 16.2 19.4 18l1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8Z"/></svg>Analisar vídeo com IA
+          </button>
+        </section>
+
+        <section class="card">
+          <h3>Campo e câmera</h3>
+          <div class="seg" id="view-seg">
+            <button data-view="tactical">Tática</button>
+            <button data-view="perspective" class="active">3D</button>
+            <button data-view="top">Topo</button>
+          </div>
+          <div class="setting-row">
+            <span>Mostrar nomes</span>
+            <label class="switch"><input id="pref-names" type="checkbox" checked /><span></span></label>
+          </div>
+          <div class="setting-row">
+            <span>Sombres</span>
+            <label class="switch"><input id="pref-shadows" type="checkbox" checked /><span></span></label>
+          </div>
+          <div class="setting-row">
+            <span>Tema</span>
+            <div class="seg small" id="theme-seg">
+              <button data-theme="day" class="active">Dia</button>
+              <button data-theme="night">Noite</button>
+            </div>
+          </div>
+          <button class="btn btn-soft full" id="btn-reset-camera">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Centralizar câmera
+          </button>
+        </section>
+
+        <section class="card analysis-card" id="analysis-card" hidden>
+          <h3>Relatório da IA</h3>
+          <div class="analysis-meta">
+            <span class="ai-chip">IA</span>
+            <span id="analysis-confidence">Confiança 0%</span>
+          </div>
+          <p id="analysis-summary"></p>
+          <button class="btn btn-soft full" id="btn-analysis-report">Ver relatório completo</button>
+        </section>
+
+        <section class="card tips-card">
+          <h3>Como usar</h3>
+          <ul class="tips">
+            <li><b>Arraste</b> jogadores para montar a formação.</li>
+            <li>Escolha <b>seta</b> e arraste no gramado para desenhar a movimentação.</li>
+            <li>Toque em <b>Plano do técnico</b> para ver as instruções por fase e aplicar as setas no quadro.</li>
+            <li><b>Capture quadros</b> e use o play para animar a jogada em 3D.</li>
+            <li>Toque em <b>Salvar</b> para guardar no navegador. Exporte em PNG ou JSON.</li>
+          </ul>
+        </section>
+
+        <div class="panel-foot">
+          <span class="brand-mini"><span class="dot"></span> Society 7 · 60 × 40 m</span>
+          <span class="muted small" id="fps-label">60 fps</span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ══════════════ TIMELINE ══════════════ -->
+    <footer class="timeline">
+      <div class="timeline-progress"><div id="play-progress"></div></div>
+      <div class="play-controls">
+        <button id="btn-play" class="play-btn" title="Reproduzir animação (Espaço)" aria-label="Reproduzir">
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        </button>
+        <button id="btn-loop" class="icon-btn small active" title="Repetir animação" aria-label="Repetir animação">
+          <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+        <select id="speed-select" class="speed-select" title="Velocidade da animação" aria-label="Velocidade">
+          <option value="0.5">0,5×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1,5×</option>
+          <option value="2">2×</option>
+        </select>
+        <span class="timeline-divider"></span>
+        <span class="timeline-label">Quadros</span>
+      </div>
+      <div id="frames-strip" class="frames-strip" role="listbox" aria-label="Quadros da animação"></div>
+      <div class="frame-actions">
+        <button id="btn-capture" class="btn btn-soft" title="Capturar quadro atual">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Quadro</span>
+        </button>
+        <button id="btn-update-frame" class="btn btn-ghost-soft" title="Salvar alterações no quadro selecionado">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg><span>Atualizar</span>
+        </button>
+        <button id="btn-del-frame" class="icon-btn small" title="Excluir quadro selecionado" aria-label="Excluir quadro">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══════════════ MODAL ══════════════ -->
+  <div id="modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <h2 id="modal-title">Título</h2>
+        <button id="modal-close" class="icon-btn" aria-label="Fechar">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <input id="file-import" type="file" accept="application/json,.json" hidden />
+
+  <script src="js/lock.js?v=13"></script>
+  <script src="js/three.min.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
+</body>
+</html>
