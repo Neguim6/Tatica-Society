@@ -73,18 +73,20 @@ Ao abrir, o app pede uma senha antes de carregar a prancheta. A senha não fica 
 
 Como o app roda inteiramente no navegador, essa senha é uma barreira de **acesso casual**. Ela não impede alguém com acesso ao código-fonte e ao devtools de alterar a verificação. Para proteção real contra terceiros, use um backend com autenticação.
 
-A senha também protege a chave do Gemini: ao clicar no **olho**, o app pede a senha e só então revela a chave. Ao marcar **Lembrar a chave**, ela é cifrada com **AES-256-GCM** e a chave de criptografia é derivada da senha por PBKDF2-SHA-256. Ao recarregar a página, a sessão continua aberta, mas a chave salva só é liberada quando a senha é digitada novamente no prompt do olho.
+A senha também protege a chave do Gemini: ao clicar no **olho**, o app pede a senha e só então revela a chave. A chave é cifrada com **AES-256-GCM** e guardada no aparelho assim que você cola (com a opção **Guardar a chave neste aparelho** marcada por padrão), voltando sozinha ao abrir o app de novo. A chave de criptografia fica no próprio navegador: no IndexedDB como `CryptoKey` não exportável quando o navegador permite; se não permitir, o app usa uma semente aleatória no `localStorage`. O botão **Salvar esta chave** grava na hora, e sair do campo, fechar a janela ou trocar de app também salva.
 
-Se a senha do app for alterada no código, as chaves já salvas em AES-GCM deixam de abrir: use **Limpar chave** e salve a chave de novo.
+Como o app é client-side, isso protege contra leitura casual do armazenamento, não contra alguém com controle total do aparelho e do código. Limpar os dados do site (ou usar navegação privada) apaga a chave; nesse caso é só colar de novo.
 
 ## O que dá para fazer
 
 - **Campo society 3D** com gramado texturizado, faixas de corte, linhas oficiais, traves e placas.
-- **Esquemas táticos profissionais** para society 7 (1 goleiro + 6): 2-3-1, 2-2-2, 3-2-1, 3-1-2, 1-4-1, 1-3-2 e 2-1-3, com aplicação automática nos dois times.
-- **Cores dos times personalizáveis**, **nome do técnico** e **editor de elenco** para nomear e numerar todos os jogadores de uma vez.
+- **Esquemas táticos** para society 7 (1 goleiro + 6): 2-3-1, 2-2-2, 3-2-1, 3-1-2, 1-4-1, 1-3-2, 2-1-3 e os modernos 3-3-0, 1-2-1-2 e 2-4-0. Ao escolher, o esquema é aplicado sozinho nos dois times.
+- **Times com nome e cor** (Taquarussu e adversário por padrão), **nome do técnico** e **editor de elenco** para numerar e nomear todo mundo.
+- **Escalação, banco e comissão técnica**: titulares em campo, reservas no banco, substituição em dois toques (Entrar → Sai) e a comissão com função e nome, tudo salvo no treino.
 - **Plano do técnico**: objetivo do esquema, força, risco, instruções por fase (construção, ataque, pressão e defesa), princípios e setas prontas que entram no quadro atual.
 - **Analisar vídeo com IA (Gemini)**: a IA identifica o esquema, posiciona os jogadores, desenha as movimentações, cria quadros animados e monta um relatório tático.
-- **Arrastar jogadores** com o mouse ou o dedo, com nome, número, time e indicação de goleiro.
+- **Arrastar jogadores** com o mouse ou o dedo, com nome, número, time e indicação de goleiro. As peças têm espaço mínimo garantido: ao soltar, o app afasta qualquer jogador que ficaria sobreposto.
+- **Guia para leigos**: na primeira abertura o app mostra o guia "o que cada botão faz", com explicação de cada botão, atalhos e dicas de celular. O botão **?** reabre a qualquer momento.
 - **Adicionar bola, cones e obstáculos** para estações de treino.
 - **Desenhar movimentações** com setas sólidas ou tracejadas à mão livre.
 - **Animar jogadas** com quadros-chave: capture a formação, mova os jogadores, capture de novo e use o play. A câmera continua livre durante a animação.
@@ -108,7 +110,7 @@ O modelo padrão é `gemini-4-hydrogen`. No campo **Modelo Gemini** você pode t
 
 Se aparecer **“Modelo não encontrado (…)”**, confira se o campo **Modelo Gemini** mostra `gemini-4-hydrogen`. O app converte automaticamente modelos antigos salvos, mas uma versão antiga em cache pode continuar aparecendo: recarregue com `Ctrl+Shift+R` (ou feche e abra o app duas vezes no celular). Em um app instalado, também vale limpar os dados do site. Se o erro continuar com `gemini-4-hydrogen`, tente `gemini-3.8-flash` ou `gemini-3.5-flash-lite` — a disponibilidade pode variar conforme a chave e a cota.
 
-A chave aparece sempre mascarada. O botão de olho pede a senha do app antes de revelar. Por padrão ela **não é salva**; se você marcar “Lembrar a chave”, ela é cifrada com **AES-256-GCM** usando uma chave derivada da senha do app por **PBKDF2-SHA-256** (210 mil iterações) e guardada no `localStorage`. Sem a senha, o conteúdo salvo não é legível. Chaves antigas gravadas em XOR são migradas automaticamente para AES-GCM na primeira vez que a senha está disponível na aba. Ainda assim, como o app é client-side, alguém com controle total do aparelho e do código pode contornar a interface; para segurança máxima, use uma chave restrita no Google AI Studio e clique em **Limpar chave** ao terminar. Se a chave vazar, revogue-a no AI Studio e crie outra.
+A chave aparece sempre mascarada. O botão de olho pede a senha do app antes de revelar. A chave é cifrada com **AES-256-GCM** e guardada no aparelho assim que você cola, voltando sozinha ao abrir o app. A chave de criptografia fica no navegador (IndexedDB como `CryptoKey` não exportável, com fallback para uma semente aleatória no `localStorage`). Chaves antigas gravadas em XOR ou derivadas da senha são migradas automaticamente para o selo do aparelho. Como o app é client-side, alguém com controle total do aparelho e do código pode contornar a interface; para segurança máxima, use uma chave restrita no Google AI Studio e clique em **Limpar chave** ao terminar. Se a chave vazar, revogue-a no AI Studio e crie outra.
 
 O vídeo completo não é enviado: apenas os quadros escolhidos vão para o Google Gemini. É necessário estar conectado à internet e, de preferência, rodar o app por `http://localhost:8080`. A análise cria quadros novos e substitui os quadros atuais do treino; use `Ctrl+Z` para desfazer. Nenhum esquema é “infalível”: a IA gera uma sugestão profissional e você pode ajustar tudo no campo.
 

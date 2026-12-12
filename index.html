@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Arquivo gerado por node build.js em 2026-12-12.
      Edite src/index.html, css/app.css e js/*.js e rode o build de novo.
-     Fontes embutidas: css/app.css (53 kB), js/lock.js (9 kB), js/three.min.js (654 kB), js/app.js (181 kB) -->
+     Fontes embutidas: css/app.css (56 kB), js/lock.js (14 kB), js/three.min.js (654 kB), js/app.js (215 kB) -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -380,6 +380,30 @@ body.presenting .viewport { border: 0; }
 
 /* times, cores e esquema tático */
 .team-color-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 11px; }
+/* nomes de time: bolinha de cor + nome digitável */
+.team-lines { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.team-line { display: flex; align-items: center; gap: 8px; }
+.team-dot {
+  flex: 0 0 auto; width: 32px; height: 32px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 9px;
+  background: transparent; cursor: pointer; appearance: none; -webkit-appearance: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.team-dot::-webkit-color-swatch-wrapper { padding: 0; }
+.team-dot::-webkit-color-swatch { border: 0; border-radius: 8px; }
+.team-dot::-moz-color-swatch { border: 0; border-radius: 8px; }
+.team-name-input {
+  flex: 1 1 auto; min-width: 0; height: 32px; padding: 0 9px; border-radius: 8px;
+  background: rgba(0, 0, 0, 0.28); border: 1px solid var(--line-strong);
+  color: var(--text); font-size: 12.5px; font-weight: 600;
+}
+.team-name-input:focus { outline: none; border-color: rgba(60, 226, 142, 0.6); box-shadow: 0 0 0 3px rgba(60, 226, 142, 0.1); }
+.team-role {
+  flex: 0 0 auto; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted-2); background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 5px;
+}
+@media (max-width: 380px) { .team-role { display: none; } }
 .team-color {
   position: relative; display: flex; align-items: center; gap: 8px;
   padding: 8px 9px; border-radius: 9px;
@@ -415,7 +439,30 @@ body.presenting .viewport { border: 0; }
 }
 .team-head .team-color { background: transparent; border-color: transparent; padding: 3px 5px; gap: 7px; }
 .team-head .team-color:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--line); }
+/* escalação: titulares, banco e comissão */
+.lineup-sub {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--muted-2); padding: 8px 10px 4px;
+}
+.lineup-foot { padding: 8px 10px; border-top: 1px solid var(--line); }
+.lineup-btn { flex: 0 0 auto; }
+.lineup-pick .roster-name { border-color: rgba(60, 226, 142, 0.35); }
+.staff-role {
+  width: 132px; height: 32px; flex: 0 0 auto; padding: 0 7px;
+  border-radius: 7px; border: 1px solid var(--line-strong);
+  background: rgba(0, 0, 0, 0.3); color: var(--text); font-size: 11.5px;
+}
+.staff-role:focus { outline: none; border-color: rgba(60, 226, 142, 0.6); }
+.staff-fixed {
+  flex: 0 0 132px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+  padding-left: 4px;
+}
+@media (max-width: 420px) {
+  .staff-role, .staff-fixed { width: 96px; flex-basis: 96px; font-size: 10.5px; }
+  .lineup-btn { font-size: 10px; padding: 0 6px; }
+}
 .team-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+.team-head .team-name-input { flex: 0 1 150px; height: 28px; font-size: 12px; }
 .team-count { margin-left: auto; font-size: 10.5px; color: var(--muted-2); }
 .btn-xs { height: 28px; padding: 0 9px; font-size: 11px; border-radius: 7px; }
 .btn-xs svg { width: 13px; height: 13px; }
@@ -638,6 +685,20 @@ body.presenting .viewport { border: 0; }
 .share-status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .share-status.off .dot { background: var(--danger); }
 .help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+/* guia "o que cada botão faz" */
+.guide-steps { margin: 0 0 6px; padding-left: 18px; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+.guide-steps li { margin-bottom: 6px; }
+.guide-steps strong { color: var(--text); }
+.guide-group { display: flex; flex-direction: column; margin-bottom: 4px; }
+.guide-row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.guide-row:last-child { border-bottom: 0; }
+.guide-row b { display: block; color: var(--text); font-size: 12.5px; margin-bottom: 1px; }
+.guide-icon {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent);
+}
+.guide-icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .help-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
 kbd {
   display: inline-flex; align-items: center; justify-content: center;
@@ -937,6 +998,13 @@ kbd {
   text-decoration: underline; text-underline-offset: 2px;
 }
 .link-btn:hover { color: #7ff5bb; }
+.key-foot-actions { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.key-status {
+  margin: 7px 0 0; font-size: 10.5px; line-height: 1.4;
+  color: var(--muted-2);
+}
+.key-status.ok { color: #6ee7a8; }
+.key-status.warn { color: #ffd257; }
 
 /* senha para revelar/desbloquear a chave da API */
 .key-unlock {
@@ -1227,10 +1295,12 @@ body.app-locked #app { filter: blur(10px) brightness(0.42); pointer-events: none
         <button data-menu="collab"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.6c2.8.2 5 2.1 5.5 5.4"/></svg>Ao vivo</button>
         <button data-menu="present"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Apresentar</button>
         <button data-menu="plan"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 5h11l-2 3 2 3H4"/><path d="M20 5v14"/></svg>Plano do técnico</button>
+        <button data-menu="lineup"><svg viewBox="0 0 24 24"><path d="M4 6h6v12H4z"/><path d="M14 6h6v12h-6z"/><path d="M10 12h4"/><path d="m13 10 1.5 2-1.5 2"/></svg>Escalação e banco</button>
         <button data-menu="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>Ajuda e atalhos</button>
         <button data-menu="lock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.1" fill="currentColor" stroke="none"/><path d="M12 16.1v1.8"/></svg>Bloquear app</button>
         <span class="menu-sep"></span>
-        <button data-menu="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo treino</button>
+        <button data-menu="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo treino (com o time)</button>
+        <button data-menu="new-empty"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" stroke-dasharray="3 3"/></svg>Novo treino vazio</button>
         <button data-menu="import"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M4 4v3h16V4"/></svg>Importar JSON</button>
         <button data-menu="undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 1 1 0 14H8"/></svg>Desfazer</button>
       </div>
@@ -1387,17 +1457,17 @@ body.app-locked #app { filter: blur(10px) brightness(0.42); pointer-events: none
           <label class="field-label">Nome do técnico
             <input id="coach-name" type="text" maxlength="40" placeholder="Ex.: Professor Ricardo" autocomplete="off" />
           </label>
-          <div class="team-color-row">
-            <label class="team-color" title="Cor do time Casa">
-              <input id="team-color-home" type="color" data-team-color="home" value="#3b82f6" aria-label="Cor do time Casa" />
-              <span class="team-swatch" data-swatch="home"></span>
-              <span>Casa</span>
-            </label>
-            <label class="team-color" title="Cor do time Visitante">
-              <input id="team-color-away" type="color" data-team-color="away" value="#ff4d5e" aria-label="Cor do time Visitante" />
-              <span class="team-swatch" data-swatch="away"></span>
-              <span>Visitante</span>
-            </label>
+          <div class="team-lines">
+            <div class="team-line">
+              <input id="team-color-home" class="team-dot" type="color" data-team-color="home" value="#3b82f6" aria-label="Cor do time Taquarussu" title="Clique para trocar a cor do seu time" />
+              <input id="team-name-home" class="team-name-input" type="text" maxlength="22" data-team-name="home" placeholder="Nome do seu time" aria-label="Nome do seu time" autocomplete="off" />
+              <span class="team-role">seu time</span>
+            </div>
+            <div class="team-line">
+              <input id="team-color-away" class="team-dot" type="color" data-team-color="away" value="#ff4d5e" aria-label="Cor do time adversário" title="Clique para trocar a cor do adversário" />
+              <input id="team-name-away" class="team-name-input" type="text" maxlength="22" data-team-name="away" placeholder="Nome do adversário" aria-label="Nome do time adversário" autocomplete="off" />
+              <span class="team-role">adversário</span>
+            </div>
           </div>
           <label class="field-label">Esquema tático profissional
             <select id="formation-select"></select>
@@ -1408,6 +1478,9 @@ body.app-locked #app { filter: blur(10px) brightness(0.42); pointer-events: none
           </button>
           <button class="btn btn-ghost-soft full" id="btn-roster">
             <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M17 8h4M17 12h4M17 16h4"/></svg>Editar nomes do elenco
+          </button>
+          <button class="btn btn-ghost-soft full" id="btn-lineup">
+            <svg viewBox="0 0 24 24"><path d="M4 6h6v12H4z"/><path d="M14 6h6v12h-6z"/><path d="M10 12h4"/><path d="m13 10 1.5 2-1.5 2"/></svg>Escalação, banco e comissão
           </button>
           <button class="btn btn-gold-soft full" id="btn-plan">
             <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 5h11l-2 3 2 3H4"/><path d="M20 5v14"/></svg>Plano do técnico
@@ -1463,6 +1536,9 @@ body.app-locked #app { filter: blur(10px) brightness(0.42); pointer-events: none
             <li><b>Capture quadros</b> e use o play para animar a jogada em 3D.</li>
             <li>Toque em <b>Salvar</b> para guardar no navegador. Exporte em PNG ou JSON.</li>
           </ul>
+          <button class="btn btn-soft full" id="btn-open-guide" style="margin-top:10px">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>Ver o guia dos botões
+          </button>
         </section>
 
         <div class="panel-foot">
@@ -1541,11 +1617,24 @@ body.app-locked #app { filter: blur(10px) brightness(0.42); pointer-events: none
   const AES_PREFIX = 'v2.';
 
   /*
-   * A chave da API Gemini é guardada com AES-256-GCM. A chave de criptografia
-   * nasce da senha de acesso via PBKDF2-SHA-256 (210 mil iterações) e vive
-   * apenas na memória desta aba. Sem a senha, o conteúdo salvo não é legível.
+   * A chave da API Gemini é guardada com AES-256-GCM.
+   * - v2.: chave derivada da senha do app (PBKDF2) e mantida só na memória.
+   * - v3.: chave do próprio aparelho, guardada no navegador (IndexedDB como
+   *         CryptoKey não exportável; se o navegador não permitir, fica uma
+   *         semente aleatória no localStorage). Assim a chave da API volta
+   *         sozinha ao reabrir o app, sem pedir a senha de novo.
+   * Isto protege contra leitura casual do armazenamento; quem tem controle
+   * total do aparelho e do navegador consegue, em tese, usar a chave.
    */
   let cryptoKey = null;
+
+  const DEVICE_DB = 'tatica-society-device';
+  const DEVICE_STORE = 'wrapping';
+  const DEVICE_ID = 'ai-wrap-2026-v1';
+  const DEVICE_MARKER = 'tatica3d.deviceWrapping.v1';
+  const DEVICE_LOCAL = 'tatica3d.deviceWrappingKey.v1';
+  const DEVICE_PREFIX = 'v3.';
+  let deviceKeyPromise = null;
 
   const screen = document.getElementById('app-lock');
   if (!screen) return;
@@ -1567,7 +1656,9 @@ body.app-locked #app { filter: blur(10px) brightness(0.42); pointer-events: none
     unlockKey,
     hasKey: () => !!cryptoKey,
     encrypt: encryptText,
-    decrypt: decryptText
+    decrypt: decryptText,
+    sealDevice,
+    openDevice
   };
   window.TaticaGate = gate;
 
@@ -1718,6 +1809,110 @@ body.app-locked #app { filter: blur(10px) brightness(0.42); pointer-events: none
     }
   }
 
+  /* ─────────── selo do aparelho (para a chave da API voltar sozinha) ─────────── */
+  function idbOpenDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(new Error('IndexedDB indisponível')); return; }
+      let req;
+      const timer = window.setTimeout(() => reject(new Error('IndexedDB demorou demais')), 5000);
+      const done = (fn, value) => { window.clearTimeout(timer); fn(value); };
+      try { req = indexedDB.open(DEVICE_DB, 1); } catch (err) { done(reject, err); return; }
+      req.onupgradeneeded = () => {
+        try { req.result.createObjectStore(DEVICE_STORE); } catch (_) { /* já existe */ }
+      };
+      req.onsuccess = () => done(resolve, req.result);
+      req.onerror = () => done(reject, req.error || new Error('IndexedDB'));
+      req.onblocked = () => done(reject, new Error('IndexedDB bloqueado'));
+    });
+  }
+  function idbReadKey(db) {
+    return new Promise((resolve, reject) => {
+      let tx;
+      try { tx = db.transaction(DEVICE_STORE, 'readonly'); } catch (err) { reject(err); return; }
+      const req = tx.objectStore(DEVICE_STORE).get(DEVICE_ID);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error || new Error('IndexedDB'));
+    });
+  }
+  function idbWriteKey(db, key) {
+    return new Promise((resolve, reject) => {
+      let tx;
+      try { tx = db.transaction(DEVICE_STORE, 'readwrite'); } catch (err) { reject(err); return; }
+      tx.objectStore(DEVICE_STORE).put(key, DEVICE_ID);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error || new Error('IndexedDB'));
+      tx.onabort = () => reject(tx.error || new Error('IndexedDB'));
+    });
+  }
+  function usableDeviceKey(key) {
+    return !!(key && key.type === 'secret' && key.algorithm && key.algorithm.name === 'AES-GCM');
+  }
+  async function createLocalDeviceKey() {
+    const raw = crypto.getRandomValues(new Uint8Array(32));
+    try {
+      localStorage.setItem(DEVICE_LOCAL, b64FromBytes(raw));
+      localStorage.setItem(DEVICE_MARKER, 'local');
+    } catch (_) { /* sem localStorage: chave só nesta aba */ }
+    return crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+  }
+  function loadDeviceKey() {
+    if (deviceKeyPromise) return deviceKeyPromise;
+    deviceKeyPromise = (async () => {
+      if (!hasSubtle()) return null;
+      let marker = '';
+      try { marker = localStorage.getItem(DEVICE_MARKER) || ''; } catch (_) { /* ignore */ }
+      if (marker === 'local') {
+        try {
+          const b64 = localStorage.getItem(DEVICE_LOCAL) || '';
+          if (!b64) return null;
+          return await crypto.subtle.importKey('raw', bytesFromB64(b64), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+        } catch (_) { return null; }
+      }
+      try {
+        const db = await idbOpenDb();
+        let key = await idbReadKey(db);
+        if (usableDeviceKey(key)) {
+          try { localStorage.setItem(DEVICE_MARKER, 'idb'); } catch (_) { /* ignore */ }
+          return key;
+        }
+        if (marker === 'idb') return null; /* chave do IndexedDB sumiu: não gera outra */
+        key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+        await idbWriteKey(db, key);
+        const check = await idbReadKey(db);
+        if (!usableDeviceKey(check)) throw new Error('CryptoKey não pôde ser guardada');
+        try { localStorage.setItem(DEVICE_MARKER, 'idb'); } catch (_) { /* ignore */ }
+        return check;
+      } catch (_) {
+        if (marker === 'idb') return null;
+        try { return await createLocalDeviceKey(); } catch (_) { return null; }
+      }
+    })();
+    return deviceKeyPromise;
+  }
+  async function sealDevice(text) {
+    const key = await loadDeviceKey();
+    if (!key) return '';
+    try {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const data = new TextEncoder().encode(String(text));
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, data);
+      return DEVICE_PREFIX + b64FromBytes(iv) + '.' + b64FromBytes(new Uint8Array(cipher));
+    } catch (_) { return ''; }
+  }
+  async function openDevice(payload) {
+    if (typeof payload !== 'string' || payload.indexOf(DEVICE_PREFIX) !== 0) return '';
+    const parts = payload.split('.');
+    if (parts.length !== 3) return '';
+    const key = await loadDeviceKey();
+    if (!key) return '';
+    try {
+      const iv = bytesFromB64(parts[1]);
+      const cipher = bytesFromB64(parts[2]);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+      return new TextDecoder().decode(plain);
+    } catch (_) { return ''; }
+  }
+
   function fail() {
     setError('Senha incorreta. Tente novamente.');
     screen.classList.remove('shake');
@@ -1805,6 +2000,10 @@ body.app-locked #app { filter: blur(10px) brightness(0.42); pointer-events: none
     }
     window.setTimeout(focusInput, 100);
   }
+
+  /* Deixa a chave do aparelho pronta desde já, para a chave da API ser
+     gravada na hora em que o usuário colar (sem atraso na criptografia). */
+  window.setTimeout(() => { loadDeviceKey(); }, 900);
 })();
 
 </script>
@@ -1962,9 +2161,47 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         [0.45, 0.50],
         [0.68, 0.18], [0.68, 0.50], [0.68, 0.82]
       ]
+    },
+    '3-3-0': {
+      label: '3-3-0 · Bloco alto (moderno)',
+      hint: 'Três atrás e três na frente, marcando em bloco no campo do adversário.',
+      slots: [
+        [0.06, 0.50],
+        [0.24, 0.26], [0.24, 0.50], [0.24, 0.74],
+        [0.54, 0.22], [0.54, 0.50], [0.54, 0.78]
+      ]
+    },
+    '1-2-1-2': {
+      label: '1-2-1-2 · Losango (moderno)',
+      hint: 'Um zagueiro, dois alas abertos, um meia de ligação e dois atacantes.',
+      slots: [
+        [0.06, 0.50],
+        [0.21, 0.50],
+        [0.33, 0.14], [0.33, 0.86],
+        [0.52, 0.50],
+        [0.72, 0.34], [0.72, 0.66]
+      ]
+    },
+    '2-4-0': {
+      label: '2-4-0 · Falso 9 (moderno)',
+      hint: 'Dois zagueiros e quatro no meio, sem atacante fixo: todos trocam de posição.',
+      slots: [
+        [0.06, 0.50],
+        [0.24, 0.32], [0.24, 0.68],
+        [0.48, 0.12], [0.48, 0.37], [0.48, 0.63], [0.48, 0.88]
+      ]
     }
   };
   const FORMATION_KEYS = Object.keys(FORMATIONS);
+  const STAFF_ROLES = [
+    'Auxiliar técnico',
+    'Preparador físico',
+    'Analista de desempenho',
+    'Fisioterapeuta',
+    'Médico',
+    'Roupeiro',
+    'Outro'
+  ];
   const GK_COLORS = { home: '#ffc23d', away: '#a879ff' };
 
   const normColor = (value, fallback) => {
@@ -1990,7 +2227,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   const framesStrip = $('#frames-strip');
   const modal = $('#modal');
   const modalTitle = $('#modal-title');
-  const modalBody = $('#modal-body');
+  let modalBody = $('#modal-body');
   const fileImport = $('#file-import');
   const selectionPill = $('#selection-pill');
   const selectionPillLabel = $('#selection-pill-label');
@@ -2011,6 +2248,20 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   let currentModal = null;
 
   /* ─────────────────── data model / normalização ─────────────────── */
+  const TEAM_DEFAULT_NAMES = { home: 'Taquarussu', away: 'Adversário' };
+
+  function normTeamName(value, fallback) {
+    const s = String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, 22);
+    return s || fallback;
+  }
+
+  /* Nome do time como aparece na tela: o que o técnico digitou ou o padrão. */
+  function teamLabel(team) {
+    const key = team === 'away' ? 'away' : 'home';
+    const names = board && board.prefs && board.prefs.teamNames;
+    return normTeamName(names && names[key], TEAM_DEFAULT_NAMES[key]);
+  }
+
   const defaultPrefs = (p) => ({
     names: !p || p.names !== false,
     shadows: !p || p.shadows !== false,
@@ -2018,6 +2269,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     colors: {
       home: normColor(p && p.colors && p.colors.home, TEAM.home),
       away: normColor(p && p.colors && p.colors.away, TEAM.away)
+    },
+    teamNames: {
+      home: normTeamName(p && p.teamNames && p.teamNames.home, TEAM_DEFAULT_NAMES.home),
+      away: normTeamName(p && p.teamNames && p.teamNames.away, TEAM_DEFAULT_NAMES.away)
     },
     formation: p && FORMATIONS[p.formation] ? p.formation : '2-3-1'
   });
@@ -2033,8 +2288,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       y: Number.isFinite(+p.y) ? clamp(+p.y, 0.01, 0.99) : 0.5
     };
   }
-  function normItem(it) {
-    const type = ['ball', 'cone', 'obstacle'].includes(it.type) ? it.type : 'cone';
+  function normStaff(s) {
+    if (!s || typeof s !== 'object') return null;
+    return {
+      id: typeof s.id === 'string' && s.id ? s.id : uid('s_'),
+      role: STAFF_ROLES.includes(s.role) ? s.role : 'Auxiliar técnico',
+      name: String(s.name == null ? '' : s.name).replace(/\s+/g, ' ').trim().slice(0, 32)
+    };
+  }
+  function normItem(it) {    const type = ['ball', 'cone', 'obstacle'].includes(it.type) ? it.type : 'cone';
     return {
       id: typeof it.id === 'string' && it.id ? it.id : uid('i_'),
       type,
@@ -2078,10 +2340,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   /* ─────── peças não se empilham: separação com folga entre elas ─────── */
   const PIECE_R = { player: 2.1, cone: 0.62, obstacle: 1.45 };
-  const PIECE_GAP = 0.16;
+  const PIECE_GAP = { player: 0.8, item: 0.3 };
   function pieceRadiusOf(obj) {
     if (!obj) return 0.6;
     return PIECE_R[obj.type] || 0.6;
+  }
+  function pieceGap(a, b) {
+    const bothPlayers = a && a.type === undefined && b && b.type === undefined;
+    return bothPlayers ? PIECE_GAP.player : PIECE_GAP.item;
   }
   function pieceDist(ax, ay, bx, by) {
     return Math.hypot((ax - bx) * FIELD.L, (ay - by) * FIELD.W);
@@ -2097,11 +2363,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     });
     return out;
   }
-  function spotFree(x, y, r, pieces) {
-    return !pieces.some((q) => pieceDist(x, y, q.obj.x, q.obj.y) < r + q.r + PIECE_GAP);
+  function spotFree(x, y, r, pieces, self) {
+    return !pieces.some((q) => pieceDist(x, y, q.obj.x, q.obj.y) < r + q.r + pieceGap(self, q.obj));
   }
-  function findFreeSpot(x, y, r, pieces) {
-    if (spotFree(x, y, r, pieces)) return { x, y };
+  function findFreeSpot(x, y, r, pieces, self) {
+    if (spotFree(x, y, r, pieces, self)) return { x, y };
     const step = r + 1.1;
     for (let ring = 1; ring <= 16; ring++) {
       const dist = step * ring;
@@ -2109,7 +2375,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         const ang = (a / 16) * Math.PI * 2 + ring * 0.21;
         const nx = clamp(x + (Math.cos(ang) * dist) / FIELD.L, 0.02, 0.98);
         const ny = clamp(y + (Math.sin(ang) * dist) / FIELD.W, 0.02, 0.98);
-        if (spotFree(nx, ny, r, pieces)) return { x: nx, y: ny };
+        if (spotFree(nx, ny, r, pieces, self)) return { x: nx, y: ny };
       }
     }
     return { x, y };
@@ -2120,8 +2386,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     const placed = [];
     let moved = 0;
     const add = (obj, r) => {
-      if (!spotFree(obj.x, obj.y, r, placed)) {
-        const spot = findFreeSpot(obj.x, obj.y, r, placed);
+      if (!spotFree(obj.x, obj.y, r, placed, obj)) {
+        const spot = findFreeSpot(obj.x, obj.y, r, placed, obj);
         if (spot.x !== obj.x || spot.y !== obj.y) {
           obj.x = +spot.x.toFixed(4);
           obj.y = +spot.y.toFixed(4);
@@ -2141,7 +2407,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   function settlePiece(obj) {
     if (!obj) return false;
     const r = obj.kind === 'player' || obj.team ? PIECE_R.player : pieceRadiusOf(obj);
-    const spot = findFreeSpot(obj.x, obj.y, r, solidPieces(board, obj.id));
+    const spot = findFreeSpot(obj.x, obj.y, r, solidPieces(board, obj.id), obj);
     if (spot.x === obj.x && spot.y === obj.y) return false;
     obj.x = +spot.x.toFixed(4);
     obj.y = +spot.y.toFixed(4);
@@ -2178,6 +2444,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         const list = Array.isArray(raw.players) ? raw.players.map(normPlayer).slice(0, 60) : [];
         return legacy ? limitSquad(list) : list;
       })(),
+      bench: (Array.isArray(raw.bench) ? raw.bench.map(normPlayer).slice(0, 40) : []),
+      staff: (Array.isArray(raw.staff) ? raw.staff.map(normStaff).filter(Boolean).slice(0, 12) : []),
       items: Array.isArray(raw.items) ? raw.items.map(normItem).slice(0, 90) : [],
       drawings: Array.isArray(raw.drawings)
         ? raw.drawings.map(normDrawing).filter((d) => d.points.length > 1).slice(0, 90) : [],
@@ -3124,6 +3392,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       title: board.title,
       coach: board.coach || '',
       players: deep(board.players),
+      bench: deep(board.bench || []),
+      staff: deep(board.staff || []),
       items: deep(board.items),
       drawings: deep(board.drawings),
       frames: deep(board.frames),
@@ -3141,6 +3411,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     board.title = snap.title;
     board.coach = snap.coach || '';
     board.players = deep(snap.players);
+    board.bench = deep(snap.bench || []);
+    board.staff = deep(snap.staff || []);
     board.items = deep(snap.items);
     board.drawings = deep(snap.drawings);
     board.frames = deep(snap.frames);
@@ -3273,7 +3545,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       $('#sel-number-badge').textContent = p.number;
       const tc = p.gk ? (p.team === 'away' ? GK_COLORS.away : GK_COLORS.home) : board.prefs.colors[p.team];
       $('#sel-number-badge').style.background = 'linear-gradient(160deg,' + mixHex(tc, '#ffffff', 0.24) + ',' + mixHex(tc, '#000000', 0.28) + ')';
-      $('#sel-team-label').textContent = p.team === 'away' ? 'Visitante' : 'Casa';
+      $('#sel-team-label').textContent = teamLabel(p.team);
     } else if (selected && selected.kind === 'item') {
       const item = board.items.find((q) => q.id === selected.id);
       if (!item) { selected = null; empty.hidden = false; return; }
@@ -3324,6 +3596,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     $$('input[data-team-color]').forEach((el) => {
       el.value = board.prefs.colors[el.dataset.teamColor] || TEAM[el.dataset.teamColor];
     });
+    $$('input[data-team-name]').forEach((el) => {
+      if (document.activeElement !== el) el.value = teamLabel(el.dataset.teamName);
+    });
+    const teamSelect = $('#sel-team');
+    if (teamSelect && teamSelect.options.length > 1) {
+      teamSelect.options[0].textContent = teamLabel('home');
+      teamSelect.options[1].textContent = teamLabel('away');
+    }
   }
 
   function setTeamColor(team, value) {
@@ -3391,13 +3671,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   function rosterTeamBlock(team) {
     const count = teamPlayersInOrder(team).length;
+    const mind = team === 'home' ? 'Seu time' : 'Adversário';
     return '<div class="team-block ' + team + '">' +
       '<div class="team-head">' +
-      '<label class="team-color compact">' +
-      '<input type="color" data-team-color="' + team + '" value="' + board.prefs.colors[team] + '" aria-label="Cor do time ' + (team === 'home' ? 'Casa' : 'Visitante') + '" />' +
+      '<label class="team-color compact" title="Cor do time (toque para trocar)">' +
+      '<input type="color" data-team-color="' + team + '" value="' + board.prefs.colors[team] + '" aria-label="Cor do time ' + mind + '" />' +
       '<span class="team-swatch" data-swatch="' + team + '"></span>' +
-      '<span class="team-name">' + (team === 'home' ? 'Casa' : 'Visitante') + '</span>' +
       '</label>' +
+      '<input class="team-name-input roster-team-name" type="text" maxlength="22" data-team-name="' + team + '" value="' + esc(teamLabel(team)) + '" aria-label="Nome do time ' + mind + '" placeholder="' + mind + '" />' +
       '<span class="team-count">' + count + ' jogador' + (count === 1 ? '' : 'es') + '</span>' +
       '<button class="btn btn-ghost-soft btn-xs" data-roster-add="' + team + '">+ Jogador</button>' +
       '</div>' +
@@ -3429,6 +3710,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         if (!(t instanceof HTMLElement)) return;
         if (t.matches('input[type="color"][data-team-color]')) {
           setTeamColor(t.dataset.teamColor, t.value);
+          return;
+        }
+        if (t.matches('input[data-team-name]')) {
+          const key = t.dataset.teamName === 'away' ? 'away' : 'home';
+          board.prefs.teamNames[key] = normTeamName(t.value, '');
+          refreshTeamCard();
+          updateInspector();
+          markDirty();
           return;
         }
         const row = t.closest('[data-player]');
@@ -3512,16 +3801,299 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     });
   }
 
+  /* ═══════════ escalação: titulares, banco e comissão técnica ═══════════ */
+  let lineupSwap = null; // id do jogador do banco esperando alguém sair
+
+  function benchOf(team) {
+    return (board.bench || []).filter((p) => p.team === team);
+  }
+
+  function allNumbers(team) {
+    const used = new Set();
+    board.players.filter((p) => p.team === team).forEach((p) => used.add(p.number));
+    benchOf(team).forEach((p) => used.add(p.number));
+    for (let n = 1; n <= 99; n++) if (!used.has(n)) return n;
+    return 10;
+  }
+
+  function lineupPosition(team) {
+    const preset = FORMATIONS[board.prefs.formation] || FORMATIONS['2-3-1'];
+    const used = board.players.filter((p) => p.team === team).length;
+    const slot = preset.slots[Math.min(used, preset.slots.length - 1)];
+    return {
+      x: team === 'home' ? slot[0] : 1 - slot[0],
+      y: team === 'home' ? slot[1] : 1 - slot[1]
+    };
+  }
+
+  function startLineupSwap(id) {
+    board.bench = board.bench || [];
+    const p = (board.bench || []).find((q) => q.id === id);
+    if (!p) return;
+    const onField = board.players.filter((q) => q.team === p.team).length;
+    if (onField < 7) {
+      pushHistory();
+      board.bench = board.bench.filter((q) => q.id !== id);
+      const pos = lineupPosition(p.team);
+      p.x = pos.x; p.y = pos.y;
+      board.players.push(p);
+      settlePiece(p);
+      lineupSwap = null;
+      selected = { kind: 'player', id: p.id };
+      rebuildAll();
+      markDirty();
+      toast(p.name ? p.name + ' entrou em campo.' : 'Jogador entrou em campo.');
+      openLineupModal();
+      return;
+    }
+    lineupSwap = id;
+    openLineupModal();
+  }
+
+  function completeSwap(outId) {
+    board.bench = board.bench || [];
+    const incoming = (board.bench || []).find((q) => q.id === lineupSwap);
+    const outgoing = board.players.find((q) => q.id === outId);
+    if (!incoming || !outgoing || incoming.team !== outgoing.team) { lineupSwap = null; openLineupModal(); return; }
+    pushHistory();
+    incoming.x = outgoing.x;
+    incoming.y = outgoing.y;
+    incoming.gk = outgoing.gk;
+    board.players = board.players.filter((q) => q.id !== outId);
+    board.bench = board.bench.filter((q) => q.id !== incoming.id);
+    board.players.push(incoming);
+    outgoing.x = 0.5; outgoing.y = 0.5; outgoing.gk = false;
+    board.bench.push(outgoing);
+    lineupSwap = null;
+    selected = { kind: 'player', id: incoming.id };
+    rebuildAll();
+    markDirty();
+    toast('Substituição feita: ' + (incoming.name || '#' + incoming.number) + ' entrou, ' + (outgoing.name || '#' + outgoing.number) + ' foi para o banco.');
+    openLineupModal();
+  }
+
+  function sendToBench(id) {
+    board.bench = board.bench || [];
+    const p = board.players.find((q) => q.id === id);
+    if (!p) return;
+    if (board.players.filter((q) => q.team === p.team).length <= 1) {
+      toast('O time precisa de pelo menos um jogador em campo.', 'warn');
+      return;
+    }
+    pushHistory();
+    board.players = board.players.filter((q) => q.id !== id);
+    p.x = 0.5; p.y = 0.5; p.gk = false;
+    board.bench.push(p);
+    if (selected && selected.id === id) selected = null;
+    rebuildAll();
+    markDirty();
+    toast((p.name || '#' + p.number) + ' foi para o banco.');
+    openLineupModal();
+  }
+
+  function lineupPlayerRow(p, isBench, swapping) {
+    const gk = '<button class="roster-gk' + (p.gk ? ' on' : '') + '" data-lineup-gk="' + esc(p.id) + '" data-bench="' + (isBench ? '1' : '0') + '" title="Marcar como goleiro" aria-pressed="' + p.gk + '">GK</button>';
+    const name = '<input class="roster-name" type="text" maxlength="18" placeholder="Nome do jogador" value="' + esc(p.name) + '" data-lineup-name="' + esc(p.id) + '" data-bench="' + (isBench ? '1' : '0') + '" aria-label="Nome do jogador" />';
+    const num = '<input class="roster-num" type="number" min="1" max="99" inputmode="numeric" value="' + p.number + '" data-lineup-num="' + esc(p.id) + '" data-bench="' + (isBench ? '1' : '0') + '" aria-label="Número do jogador" />';
+    let action;
+    if (isBench) {
+      action = '<button class="btn btn-ghost-soft btn-xs lineup-btn" data-lineup-in="' + esc(p.id) + '" title="Colocar em campo">' + (swapping === p.id ? 'Escolha quem sai' : 'Entrar') + '</button>' +
+        '<button class="icon-btn small roster-del" data-lineup-del="' + esc(p.id) + '" title="Remover do banco" aria-label="Remover do banco">' + TRASH_SVG + '</button>';
+    } else if (swapping) {
+      action = '<button class="btn btn-danger-soft btn-xs lineup-btn" data-lineup-out="' + esc(p.id) + '" title="Trocar com quem está no banco">Sai</button>';
+    } else {
+      action = '<button class="btn btn-ghost-soft btn-xs lineup-btn" data-lineup-bench="' + esc(p.id) + '" title="Mandar para o banco">Banco</button>';
+    }
+    return '<div class="roster-row' + (swapping ? ' lineup-pick' : '') + '" data-lineup-row="' + esc(p.id) + '">' +
+      num + gk + name + action + '</div>';
+  }
+
+  function lineupTeamBlock(team) {
+    const starters = teamPlayersInOrder(team);
+    const bench = benchOf(team).sort((a, b) => a.number - b.number);
+    const swapping = lineupSwap && bench.some((p) => p.id === lineupSwap) ? lineupSwap : null;
+    return '<div class="team-block ' + team + '">' +
+      '<div class="team-head">' +
+      '<span class="team-swatch" data-swatch="' + team + '" style="background:' + board.prefs.colors[team] + '"></span>' +
+      '<span class="team-name">' + esc(teamLabel(team)) + '</span>' +
+      '<span class="team-count">' + starters.length + ' em campo · ' + bench.length + ' no banco</span>' +
+      '</div>' +
+      '<div class="lineup-sub">Em campo — titulares</div>' +
+      '<div class="roster-list">' + (starters.length ? starters.map((p) => lineupPlayerRow(p, false, swapping)).join('') : '<p class="roster-empty">Nenhum jogador em campo.</p>') + '</div>' +
+      '<div class="lineup-sub">Banco</div>' +
+      '<div class="roster-list">' + (bench.length ? bench.map((p) => lineupPlayerRow(p, true, swapping)).join('') : '<p class="roster-empty">Banco vazio. Toque em “+ Jogador no banco”.</p>') + '</div>' +
+      '<div class="lineup-foot"><button class="btn btn-ghost-soft btn-xs" data-lineup-add="' + team + '">+ Jogador no banco</button></div>' +
+      '</div>';
+  }
+
+  function staffBlock() {
+    const rows = (board.staff || []).map((s) => (
+      '<div class="roster-row" data-staff="' + esc(s.id) + '">' +
+      '<select class="staff-role" data-staff-role="' + esc(s.id) + '" aria-label="Função">' +
+      STAFF_ROLES.map((r) => '<option value="' + esc(r) + '"' + (r === s.role ? ' selected' : '') + '>' + esc(r) + '</option>').join('') +
+      '</select>' +
+      '<input class="roster-name" type="text" maxlength="32" placeholder="Nome do profissional" value="' + esc(s.name) + '" data-staff-name="' + esc(s.id) + '" aria-label="Nome do profissional" />' +
+      '<button class="icon-btn small roster-del" data-staff-del="' + esc(s.id) + '" title="Remover" aria-label="Remover da comissão">' + TRASH_SVG + '</button>' +
+      '</div>'
+    )).join('');
+    return '<div class="team-block">' +
+      '<div class="team-head"><span class="team-name">Comissão técnica</span>' +
+      '<span class="team-count">' + (board.coach ? 'técnico definido' : 'sem técnico') + '</span></div>' +
+      '<div class="roster-list">' +
+      '<div class="roster-row"><span class="staff-fixed">Técnico</span>' +
+      '<input class="roster-name" id="lineup-coach" type="text" maxlength="40" placeholder="Nome do técnico" value="' + esc(board.coach || '') + '" aria-label="Nome do técnico" /></div>' +
+      rows + '</div>' +
+      '<div class="lineup-foot"><button class="btn btn-ghost-soft btn-xs" data-staff-add>+ Membro da comissão</button></div>' +
+      '</div>';
+  }
+
+  function openLineupModal() {
+    const benchCount = (board.bench || []).length;
+    openModal('Escalação · titulares, banco e comissão', `
+      <p class="roster-intro">${lineupSwap
+        ? '<strong>Quem entra já foi escolhido.</strong> Toque em <strong>Sai</strong> no titular que vai para o banco.'
+        : 'Defina quem começa jogando, quem fica no banco e a comissão técnica. Toque em <strong>Entrar</strong> para colocar um reserva e em <strong>Banco</strong> para tirar um titular.'}</p>
+      ${lineupTeamBlock('home')}
+      ${lineupTeamBlock('away')}
+      ${staffBlock()}
+      <p class="muted small" style="margin-top:6px">Banco: ${benchCount} jogador${benchCount === 1 ? '' : 'es'} · tudo é salvo junto com o treino e vai no JSON.</p>
+      <div class="export-row" style="margin-top:14px">
+        ${lineupSwap ? '<button class="btn btn-soft" data-lineup-cancel>Cancelar troca</button>' : ''}
+        <button class="btn btn-ghost-soft" data-lineup-close><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>Concluir</button>
+      </div>
+    `, (body) => {
+      refreshTeamCard();
+      body.addEventListener('focusin', (e) => {
+        const t = e.target;
+        if (!(t instanceof HTMLElement) || !(t.matches('input') || t.matches('select'))) return;
+        if (!t.dataset.hist) { pushHistory(); t.dataset.hist = '1'; }
+      });
+
+      const findPlayer = (id, isBench) => (isBench ? (board.bench || []) : board.players).find((q) => q.id === id);
+
+      body.addEventListener('input', (e) => {
+        const t = e.target;
+        if (!(t instanceof HTMLElement)) return;
+        if (t.id === 'lineup-coach') {
+          board.coach = t.value.slice(0, 40);
+          const main = $('#coach-name');
+          if (main) main.value = board.coach;
+          markDirty();
+          return;
+        }
+        const p = t.dataset.lineupName || t.dataset.lineupNum
+          ? findPlayer(t.dataset.lineupName || t.dataset.lineupNum, t.dataset.bench === '1')
+          : null;
+        if (p) {
+          if (t.dataset.lineupName) p.name = t.value.slice(0, 18);
+          else {
+            const n = parseInt(t.value, 10);
+            if (Number.isFinite(n)) p.number = clamp(n, 1, 99);
+          }
+          if (t.dataset.bench !== '1') { updateSelectionPill(); updateInspector(); scheduleSceneSync(); }
+          markDirty();
+          return;
+        }
+        const st = t.dataset.staffName ? (board.staff || []).find((q) => q.id === t.dataset.staffName) : null;
+        if (st) { st.name = t.value.slice(0, 32); markDirty(); }
+      });
+
+      body.addEventListener('change', (e) => {
+        const t = e.target;
+        if (!(t instanceof HTMLElement)) return;
+        const st = t.dataset.staffRole ? (board.staff || []).find((q) => q.id === t.dataset.staffRole) : null;
+        if (st) { st.role = t.value; markDirty(); }
+      });
+
+      body.addEventListener('click', (e) => {
+        const t = e.target;
+        if (!(t instanceof HTMLElement)) return;
+        if (t.closest('[data-lineup-close]')) { lineupSwap = null; closeModal(); return; }
+        if (t.closest('[data-lineup-cancel]')) { lineupSwap = null; openLineupModal(); return; }
+
+        const inBtn = t.closest('[data-lineup-in]');
+        if (inBtn) { startLineupSwap(inBtn.dataset.lineupIn); return; }
+
+        const outBtn = t.closest('[data-lineup-out]');
+        if (outBtn) { completeSwap(outBtn.dataset.lineupOut); return; }
+
+        const benchBtn = t.closest('[data-lineup-bench]');
+        if (benchBtn) { sendToBench(benchBtn.dataset.lineupBench); return; }
+
+        const del = t.closest('[data-lineup-del]');
+        if (del) {
+          pushHistory();
+          board.bench = (board.bench || []).filter((q) => q.id !== del.dataset.lineupDel);
+          markDirty();
+          openLineupModal();
+          return;
+        }
+
+        const gk = t.closest('[data-lineup-gk]');
+        if (gk) {
+          pushHistory();
+          const isBench = gk.dataset.bench === '1';
+          const p = findPlayer(gk.dataset.lineupGk, isBench);
+          if (!p) return;
+          const next = !p.gk;
+          if (next) {
+            board.players.forEach((q) => { if (q.team === p.team) q.gk = false; });
+            (board.bench || []).forEach((q) => { if (q.team === p.team) q.gk = false; });
+          }
+          p.gk = next;
+          rebuildAll();
+          markDirty();
+          openLineupModal();
+          return;
+        }
+
+        const add = t.closest('[data-lineup-add]');
+        if (add) {
+          pushHistory();
+          const team = add.dataset.lineupAdd === 'away' ? 'away' : 'home';
+          const np = normPlayer({ id: uid('p_'), team, number: allNumbers(team), name: '', gk: false, x: 0.5, y: 0.5 });
+          board.bench = board.bench || [];
+          board.bench.push(np);
+          markDirty();
+          openLineupModal();
+          const row = document.querySelector('[data-lineup-row="' + np.id + '"] .roster-name');
+          if (row) row.focus();
+          return;
+        }
+
+        const addStaff = t.closest('[data-staff-add]');
+        if (addStaff) {
+          pushHistory();
+          board.staff = board.staff || [];
+          board.staff.push(normStaff({ id: uid('s_'), role: 'Auxiliar técnico', name: '' }));
+          markDirty();
+          openLineupModal();
+          return;
+        }
+
+        const delStaff = t.closest('[data-staff-del]');
+        if (delStaff) {
+          pushHistory();
+          board.staff = (board.staff || []).filter((q) => q.id !== delStaff.dataset.staffDel);
+          markDirty();
+          openLineupModal();
+        }
+      });
+    });
+  }
+
   /* ═══════════════════════ análise de vídeo com IA ═══════════════════════ */
   const ai = {
     file: null, videoUrl: '', duration: 0,
-    analysis: null, busy: false
+    analysis: null, busy: false, savedKey: '', saveTimer: 0, savePromise: null
   };
 
   /* A chave da API não é gravada em texto puro.                                */
   /* Formato novo: AES-256-GCM (v2) com chave derivada da senha do app.         */
+  /* Formato do aparelho (v3): AES-256-GCM com chave local, volta sozinha.       */
   /* Compatibilidade: chaves antigas em XOR (v1) continuam legíveis.            */
   const AI_KEY_SALT = 'tatica-society-3d-key';
+  const AI_DEVICE_PREFIX = 'v3.';
   function aiGate() { return window.TaticaGate || null; }
   function encodeAiKeyLegacy(key) {
     try {
@@ -3566,14 +4138,151 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     }
     return decodeAiKeyLegacy(stored);
   }
+  async function encodeAiKeyDevice(key) {
+    const gate = aiGate();
+    if (!gate || typeof gate.sealDevice !== 'function') return '';
+    try {
+      const enc = await gate.sealDevice(String(key || ''));
+      return enc && enc.indexOf(AI_DEVICE_PREFIX) === 0 ? enc : '';
+    } catch (_) { return ''; }
+  }
+  async function decodeAiKeyDevice(stored) {
+    if (!stored || typeof stored !== 'string' || stored.indexOf(AI_DEVICE_PREFIX) !== 0) return '';
+    const gate = aiGate();
+    if (!gate || typeof gate.openDevice !== 'function') return '';
+    try { return await gate.openDevice(stored); } catch (_) { return ''; }
+  }
   async function readSavedAiKey(saved) {
     if (!saved || typeof saved !== 'object') return '';
     if (typeof saved.keyEnc === 'string' && saved.keyEnc) {
+      if (saved.keyEnc.indexOf(AI_DEVICE_PREFIX) === 0) {
+        const fromDevice = await decodeAiKeyDevice(saved.keyEnc);
+        if (fromDevice) return fromDevice;
+      }
       const decoded = await decodeAiKey(saved.keyEnc);
       if (decoded) return decoded;
     }
-    return typeof saved.key === 'string' ? saved.key : '';
+    if (typeof saved.key === 'string' && saved.key) return saved.key;
+    return '';
   }
+  function aiKeyLocked(saved) {
+    return !!(saved && typeof saved.keyEnc === 'string' &&
+      (saved.keyEnc.indexOf('v2.') === 0 || saved.keyEnc.indexOf(AI_DEVICE_PREFIX) === 0));
+  }
+  /* Guarda a chave no aparelho. Prefere o selo local (v3), que volta sozinho
+     ao reabrir; se o navegador não permitir, usa a senha (v2) ou o formato
+     antigo. Devolve o formato usado para avisar o usuário. */
+  async function saveAiKey(key, model) {
+    const clean = String(key == null ? '' : key).trim();
+    if (!clean) {
+      storage.del(STORE.ai);
+      ai.savedKey = '';
+      return { ok: false, format: '' };
+    }
+    let keyEnc = await encodeAiKeyDevice(clean);
+    let format = keyEnc ? 'v3' : '';
+    if (!keyEnc) {
+      keyEnc = await encodeAiKey(clean);
+      if (keyEnc && keyEnc.indexOf('v2.') === 0) format = 'v2';
+      else if (keyEnc) format = 'v1';
+    }
+    if (!keyEnc) return { ok: false, format: '' };
+    storage.set(STORE.ai, {
+      keyEnc,
+      model: normalizeAiModel(model),
+      remember: true,
+      savedAt: Date.now()
+    });
+    ai.savedKey = clean;
+    return { ok: true, format };
+  }
+  function setAiKeyStatus(text, tone) {
+    const el = aiEl('ai-key-status');
+    if (!el) return;
+    el.hidden = !text;
+    el.textContent = text || '';
+    el.className = 'key-status' + (tone ? ' ' + tone : '');
+  }
+  function aiSavedStatusText(format) {
+    if (format === 'v3') return 'Salva neste aparelho · AES-256-GCM · volta sozinha ao abrir';
+    if (format === 'v2') return 'Salva neste aparelho · AES-256-GCM (senha do app)';
+    return 'Salva neste aparelho · proteção básica (este navegador não liberou o AES-GCM)';
+  }
+  /* Lê os campos do modal e persiste na hora (usado no botão, ao fechar e
+     depois de uma pausa na digitação). */
+  function persistAiKeyFromModal(opts) {
+    const run = persistAiKeyNow(opts);
+    ai.savePromise = run;
+    run.then(
+      () => { if (ai.savePromise === run) ai.savePromise = null; },
+      () => { if (ai.savePromise === run) ai.savePromise = null; }
+    );
+    return run;
+  }
+  async function persistAiKeyNow(opts) {
+    const body = modalBody;
+    if (!body || !currentModal || currentModal.kind !== 'ai') return null;
+    const keyField = body.querySelector('#ai-key');
+    if (!keyField) return null;
+    const key = (keyField.value || '').trim();
+    const modelField = body.querySelector('#ai-model');
+    const rememberField = body.querySelector('#ai-remember');
+    const model = normalizeAiModel((modelField && modelField.value) || 'gemini-4-hydrogen');
+    const remember = !rememberField || rememberField.checked;
+    if (!remember) {
+      if (storage.get(STORE.ai, null)) storage.del(STORE.ai);
+      ai.savedKey = '';
+      setAiKeyStatus('A chave não será lembrada neste aparelho.', 'warn');
+      return { ok: false, format: '' };
+    }
+    if (!key) {
+      setAiKeyStatus('Cole a chave para salvar neste aparelho.', 'warn');
+      return { ok: false, format: '' };
+    }
+    if (key === ai.savedKey) {
+      const stored = storage.get(STORE.ai, null);
+      if (stored && stored.keyEnc && normalizeAiModel(stored.model) === model) {
+        return { ok: true, format: 'same' };
+      }
+    }
+    const res = await saveAiKey(key, model);
+    if (res.ok) {
+      setAiKeyStatus(aiSavedStatusText(res.format), res.format === 'v1' ? 'warn' : 'ok');
+      if (opts && opts.toast) {
+        const msg = res.format === 'v3' || res.format === 'v2'
+          ? 'Chave salva neste aparelho · AES-256-GCM'
+          : 'Chave salva neste aparelho';
+        toast(msg, res.format === 'v1' ? 'warn' : 'success', 3600);
+      }
+    } else {
+      setAiKeyStatus('Não foi possível salvar a chave neste aparelho.', 'warn');
+      if (opts && opts.toast) toast('Não foi possível salvar a chave.', 'error', 4000);
+    }
+    return res;
+  }
+  function queueAiKeySave(delay) {
+    window.clearTimeout(ai.saveTimer);
+    ai.saveTimer = window.setTimeout(() => {
+      ai.saveTimer = 0;
+      persistAiKeyFromModal({ silent: true });
+    }, Math.max(150, Number(delay) || 700));
+  }
+  function flushAiKeySave(opts) {
+    if (ai.saveTimer) {
+      window.clearTimeout(ai.saveTimer);
+      ai.saveTimer = 0;
+    }
+    return persistAiKeyFromModal(opts || { silent: true });
+  }
+  /* Trocar de app/fechar a aba com a janela da IA aberta também grava. */
+  window.addEventListener('pagehide', () => {
+    if (currentModal && currentModal.kind === 'ai') flushAiKeySave({ silent: true });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && currentModal && currentModal.kind === 'ai') {
+      flushAiKeySave({ silent: true });
+    }
+  });
 
   /* Modelos desligados/descontinuados são trocados automaticamente.           */
   const AI_MODEL_ALIASES = {
@@ -3660,25 +4369,31 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   }
   async function hydrateSavedAiKey(body) {
     const saved = storage.get(STORE.ai, null);
-    if (!saved || typeof saved.keyEnc !== 'string' || saved.keyEnc.indexOf('v2.') !== 0) return '';
-    const decoded = await decodeAiKey(saved.keyEnc);
+    const decoded = await readSavedAiKey(saved);
     const keyInput = body ? $('#ai-key', body) : null;
     if (decoded && keyInput && !keyInput.value) keyInput.value = decoded;
     if (decoded) {
+      ai.savedKey = decoded;
       const rememberField = body ? $('#ai-remember', body) : null;
       if (rememberField) rememberField.checked = true;
     }
     return decoded;
   }
-  /* Converte chaves antigas (XOR ou texto) para AES-GCM assim que a senha está na aba. */
+  /* Converte chaves antigas (XOR/v2) para o selo do aparelho (v3). */
   async function migrateSavedAiKey() {
     const saved = storage.get(STORE.ai, null);
     if (!saved || typeof saved !== 'object') return false;
-    if (typeof saved.keyEnc === 'string' && saved.keyEnc.indexOf('v2.') === 0) return false;
+    if (typeof saved.keyEnc === 'string' && saved.keyEnc.indexOf(AI_DEVICE_PREFIX) === 0) return false;
     const raw = typeof saved.keyEnc === 'string' && saved.keyEnc
-      ? decodeAiKeyLegacy(saved.keyEnc)
+      ? ((await decodeAiKey(saved.keyEnc)) || decodeAiKeyLegacy(saved.keyEnc))
       : (typeof saved.key === 'string' ? saved.key : '');
     if (!raw) return false;
+    const deviceEnc = await encodeAiKeyDevice(raw);
+    if (deviceEnc) {
+      storage.set(STORE.ai, Object.assign({}, saved, { keyEnc: deviceEnc, remember: true, savedAt: Date.now() }));
+      ai.savedKey = raw;
+      return true;
+    }
     const enc = await encodeAiKey(raw);
     if (!enc || enc.indexOf('v2.') !== 0) return false;
     storage.set(STORE.ai, Object.assign({}, saved, { keyEnc: enc, savedAt: Date.now() }));
@@ -3728,10 +4443,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         </span>
         <span class="key-foot">
           <span class="key-hint">${keyLocked
-            ? 'Chave salva criptografada · clique no olho e digite a senha para revelar'
+            ? 'Chave salva no aparelho · clique no olho e digite a senha para revelar'
             : 'Mascarada por padrão · o olho pede a senha do app'}</span>
-          <button type="button" class="link-btn" id="ai-key-clear">Limpar chave</button>
+          <span class="key-foot-actions">
+            <button type="button" class="link-btn" id="ai-key-save">Salvar esta chave</button>
+            <button type="button" class="link-btn" id="ai-key-clear">Limpar chave</button>
+          </span>
         </span>
+        <p class="key-status" id="ai-key-status" hidden></p>
       </div>
       <div class="key-unlock" id="ai-key-unlock" hidden>
         <p class="key-unlock-msg" id="ai-key-unlock-msg">Digite a senha do app para continuar.</p>
@@ -3744,11 +4463,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
           <button type="button" class="link-btn" id="ai-key-unlock-cancel">Cancelar</button>
         </div>
       </div>
-      <p class="ai-help">Crie sua chave no <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (aistudio.google.com/apikey) e cole aqui. Ela fica só neste navegador e, se você marcar lembrar, é guardada com <b>AES-256-GCM</b> usando uma chave derivada da senha do app.</p>
+      <p class="ai-help">Crie sua chave no <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (aistudio.google.com/apikey) e cole aqui. Ela fica mascarada na tela e é guardada neste aparelho com <b>AES-256-GCM</b>, voltando sozinha quando você abrir o app de novo. Para revelar a chave, o app pede a senha.</p>
       <p class="ai-replace-note">A análise cria quadros novos e substitui os quadros atuais do treino. Você pode desfazer com Ctrl+Z.</p>
       <label class="check-row">
         <input id="ai-remember" type="checkbox" ${remember ? 'checked' : ''} />
-        <span>Lembrar a chave neste navegador (criptografia AES-256-GCM)</span>
+        <span>Guardar a chave neste aparelho (AES-256-GCM) e restaurar ao abrir</span>
       </label>
       <div class="ai-actions">
         <button class="btn btn-primary full" id="ai-analyze">
@@ -3760,7 +4479,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         <p id="ai-progress-label"></p>
       </div>
       <div class="ai-error" id="ai-error" hidden></div>
-      <p class="ai-privacy">Privacidade: o vídeo completo não sai do aparelho. Somente os quadros escolhidos são enviados ao Google Gemini para análise. A chave fica mascarada na tela e, se você escolher lembrar, é guardada com AES-256-GCM usando uma chave derivada da senha do app (PBKDF2-SHA-256). Para revelar ou usar a chave salva, a senha é pedida. Nenhum app no navegador consegue esconder a chave de quem controla o aparelho e o código — para segurança máxima, use uma chave restrita no Google AI Studio. Nenhum esquema é “infalível”: a IA gera uma sugestão profissional para você revisar.</p>
+      <p class="ai-privacy">Privacidade: o vídeo completo não sai do aparelho. Somente os quadros escolhidos são enviados ao Google Gemini para análise. A chave fica mascarada na tela e é guardada com AES-256-GCM dentro do próprio navegador; quando ele permite, a chave de criptografia fica no IndexedDB como CryptoKey não exportável. Para revelar a chave, a senha do app é pedida. Nenhum app no navegador consegue esconder a chave de quem controla o aparelho e o código — para segurança máxima, use uma chave restrita no Google AI Studio. Nenhum esquema é “infalível”: a IA gera uma sugestão profissional para você revisar.</p>
     `;
   }
 
@@ -3882,6 +4601,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       await hydrateSavedAiKey(body);
       const hint = body.querySelector('.key-hint');
       if (hint) hint.textContent = 'Chave revelada nesta aba · o olho pede a senha novamente';
+      setAiKeyStatus('Chave salva no aparelho · AES-256-GCM', 'ok');
       setKeyVisible(true);
       settleKeyPrompt(true);
       const field = $('#ai-key', body);
@@ -3918,7 +4638,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (clearKey) {
       clearKey.addEventListener('click', () => {
         settleKeyPrompt(false);
+        window.clearTimeout(ai.saveTimer);
+        ai.saveTimer = 0;
         storage.del(STORE.ai);
+        ai.savedKey = '';
         if (keyInput) {
           keyInput.value = '';
           keyInput.focus({ preventScroll: true });
@@ -3928,8 +4651,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         if (rememberField) rememberField.checked = false;
         const hint = body.querySelector('.key-hint');
         if (hint) hint.textContent = 'Mascarada por padrão · o olho pede a senha do app';
+        setAiKeyStatus('Chave removida deste aparelho.', 'warn');
         hideAiError();
-        toast('Chave removida deste navegador');
+        toast('Chave removida deste aparelho');
       });
     }
     if (keyInput) {
@@ -3939,6 +4663,57 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
           runAiAnalysis();
         }
       });
+      keyInput.addEventListener('input', () => {
+        setAiKeyStatus('Salvando neste aparelho…', 'warn');
+        queueAiKeySave(500);
+      });
+      /* Sair do campo ou trocar de app também grava na hora. */
+      keyInput.addEventListener('change', () => flushAiKeySave({ silent: true }));
+      keyInput.addEventListener('blur', () => flushAiKeySave({ silent: true }));
+      /* Colar a chave grava imediatamente (é o caso mais comum no celular). */
+      keyInput.addEventListener('paste', () => {
+        window.setTimeout(() => flushAiKeySave({ silent: true }), 30);
+      });
+    }
+    const modelInput = $('#ai-model', body);
+    if (modelInput) {
+      modelInput.addEventListener('input', () => {
+        if ((keyInput && keyInput.value.trim()) || ai.savedKey) queueAiKeySave(900);
+      });
+    }
+    const rememberToggle = $('#ai-remember', body);
+    if (rememberToggle) {
+      rememberToggle.addEventListener('change', () => {
+        if (rememberToggle.checked) {
+          if (keyInput && keyInput.value.trim()) queueAiKeySave(120);
+          else setAiKeyStatus('Cole a chave para guardar neste aparelho.', 'warn');
+        } else {
+          window.clearTimeout(ai.saveTimer);
+          ai.saveTimer = 0;
+          storage.del(STORE.ai);
+          ai.savedKey = '';
+          setAiKeyStatus('A chave não será lembrada neste aparelho.', 'warn');
+        }
+      });
+    }
+    const keySaveBtn = $('#ai-key-save', body);
+    if (keySaveBtn) {
+      keySaveBtn.addEventListener('click', () => flushAiKeySave({ toast: true }));
+    }
+    const savedNow = storage.get(STORE.ai, null);
+    if (keyInput && keyInput.value.trim() && savedNow && typeof savedNow.keyEnc === 'string') {
+      const fmt = savedNow.keyEnc.indexOf(AI_DEVICE_PREFIX) === 0 ? 'v3'
+        : (savedNow.keyEnc.indexOf('v2.') === 0 ? 'v2' : 'v1');
+      setAiKeyStatus(aiSavedStatusText(fmt), fmt === 'v1' ? 'warn' : 'ok');
+    }
+    /* Sessão restaurada sem a chave em memória: pede a senha para abrir a
+       chave antiga (v2). A chave do aparelho (v3) abre sozinha. */
+    if (currentModal && currentModal.keyLocked) {
+      window.setTimeout(() => {
+        if (!currentModal || currentModal.kind !== 'ai') return;
+        if (!document.body.contains(body)) return;
+        promptKeyPassword('Digite a senha do app para liberar a chave salva');
+      }, 160);
     }
 
     const analyze = $('#ai-analyze', body);
@@ -3951,18 +4726,30 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     cleanupAiVideo();
     ai.file = null;
     ai.analysis = null;
+    /* Se uma gravação da chave ainda está em andamento, espera terminar. */
+    if (ai.savePromise) { try { await ai.savePromise; } catch (_) { /* ignore */ } }
     let saved = storage.get(STORE.ai, null);
     let key = '';
     try { key = await readSavedAiKey(saved); } catch (_) { key = ''; }
     const rawModel = saved && typeof saved.model === 'string' && saved.model.trim() ? saved.model.trim() : 'gemini-4-hydrogen';
     const model = normalizeAiModel(rawModel);
-    const remember = !!(saved && saved.remember !== false);
+    /* Sem chave salva o padrão é guardar: era isso que faltava para a chave
+       não sumir ao sair do app. */
+    const remember = !saved || saved.remember !== false;
     const gate = aiGate();
-    const keyLocked = !!(saved && typeof saved.keyEnc === 'string' &&
-      saved.keyEnc.indexOf('v2.') === 0 && !key);
 
-    /* Migra chaves antigas (texto/XOR) para AES-GCM quando a senha já está na aba. */
-    if (key && saved && (!saved.keyEnc || saved.keyEnc.indexOf('v2.') !== 0) && gate && gate.hasKey && gate.hasKey()) {
+    /* Atualiza a chave para o selo do aparelho (v3), que volta sozinho. */
+    if (key && saved && typeof saved.keyEnc === 'string' &&
+      saved.keyEnc.indexOf(AI_DEVICE_PREFIX) !== 0) {
+      const deviceEnc = await encodeAiKeyDevice(key);
+      if (deviceEnc) {
+        saved = { keyEnc: deviceEnc, model, remember: true, savedAt: Date.now() };
+        storage.set(STORE.ai, saved);
+      }
+    }
+    /* Compatibilidade: converte texto/XOR antigo para AES-GCM (v2). */
+    if (key && saved && (!saved.keyEnc || (saved.keyEnc.indexOf('v2.') !== 0 && saved.keyEnc.indexOf(AI_DEVICE_PREFIX) !== 0)) &&
+      gate && gate.hasKey && gate.hasKey()) {
       const keyEnc = await encodeAiKey(key);
       if (keyEnc && keyEnc.indexOf('v2.') === 0) {
         saved = { keyEnc, model, remember: true, savedAt: Date.now() };
@@ -3973,12 +4760,18 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       saved = Object.assign({}, saved, { model, savedAt: Date.now() });
       storage.set(STORE.ai, saved);
     }
-    openModal('Análise de vídeo com IA', aiStepOneHtml(key, model, remember, keyLocked), mountAiStepOne);
-    if (currentModal) {
-      currentModal.kind = 'ai';
-      currentModal.token = uid('ai_');
-      currentModal.keyLocked = keyLocked;
-    }
+    const keyLocked = !key && aiKeyLocked(saved);
+    ai.savedKey = key;
+    openModal('Análise de vídeo com IA', aiStepOneHtml(key, model, remember, keyLocked), (body) => {
+      /* Marca o tipo ANTES do mount: a montagem já usa estes dados
+         (por exemplo, para pedir a senha de uma chave antiga v2). */
+      if (currentModal) {
+        currentModal.kind = 'ai';
+        currentModal.token = uid('ai_');
+        currentModal.keyLocked = keyLocked;
+      }
+      mountAiStepOne(body);
+    });
   }
 
   function buildAiPrompt(count) {
@@ -4476,11 +5269,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     const count = parseInt(countField && countField.value, 10) || 6;
     const remember = !!(rememberField && rememberField.checked);
     if (!ai.file) { showAiError('Escolha um vídeo primeiro.'); return; }
-    const gate = aiGate();
     if (!key) {
       const savedAi = storage.get(STORE.ai, null);
-      const locked = !!(savedAi && typeof savedAi.keyEnc === 'string' && savedAi.keyEnc.indexOf('v2.') === 0);
-      if (locked) {
+      if (aiKeyLocked(savedAi)) {
         const ok = await promptKeyPassword('Senha do app para liberar a chave salva');
         if (!ok) { showAiError('Digite a senha para liberar a chave salva.'); return; }
         key = ((keyField && keyField.value) || '').trim();
@@ -4488,13 +5279,16 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     }
     if (!key) { showAiError('Cole sua chave da API Gemini para analisar.'); return; }
     if (!/^[a-z0-9._-]+$/i.test(model)) { showAiError('Nome de modelo inválido. Use gemini-4-hydrogen.'); return; }
-    if (remember && gate && typeof gate.unlockKey === 'function' &&
-      !(typeof gate.hasKey === 'function' && gate.hasKey())) {
-      const ok = await promptKeyPassword('Senha do app para criptografar a chave antes de salvar');
-      if (!ok) {
-        showAiError('Confirme a senha para salvar a chave com criptografia AES-256-GCM.');
-        return;
-      }
+
+    /* Salva a chave ANTES de analisar: antes ela só era gravada se a análise
+       terminasse bem, e por isso sumia ao sair do app. */
+    if (remember) {
+      const savedRes = await saveAiKey(key, model);
+      if (savedRes.ok) setAiKeyStatus(aiSavedStatusText(savedRes.format), savedRes.format === 'v1' ? 'warn' : 'ok');
+    } else {
+      storage.del(STORE.ai);
+      ai.savedKey = '';
+      setAiKeyStatus('A chave não será lembrada neste aparelho.', 'warn');
     }
 
     const token = currentModal && currentModal.token;
@@ -4515,15 +5309,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       const parsed = await callGemini(extracted.frames, model, key);
       setAiProgress(86, 'Montando quadros, posições e setas…');
       const result = normalizeAiResult(parsed);
-      const keyEnc = await encodeAiKey(key);
-      if (remember && keyEnc) {
-        storage.set(STORE.ai, { keyEnc, model, remember: true, savedAt: Date.now() });
-        if (keyEnc.indexOf('v2.') !== 0) {
-          toast('Chave salva sem AES-GCM: criptografia indisponível neste navegador', 'warn', 5200);
-        }
-      } else {
-        storage.del(STORE.ai);
-      }
       ai.busy = false;
       applyAiResult(result);
       setAiProgress(100, 'Análise aplicada ao quadro');
@@ -5388,6 +6173,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   function planToText(content, preset) {
     const lines = ['PLANO DO TÉCNICO — ' + preset.label];
     if (board.coach) lines.push('Técnico: ' + board.coach);
+    lines.push('Times: ' + teamLabel('home') + ' x ' + teamLabel('away'));
+    const benchHome = (board.bench || []).filter((p) => p.team === 'home');
+    if (benchHome.length) {
+      lines.push('Banco: ' + benchHome.map((p) => (p.name || '#' + p.number)).join(', '));
+    }
+    const staffList = (board.staff || []).filter((s) => s.name);
+    if (staffList.length) {
+      lines.push('Comissão técnica: ' + staffList.map((s) => s.role + ': ' + s.name).join(' · '));
+    }
     lines.push('', 'Objetivo: ' + content.objetivo, 'Força: ' + content.forca, 'Risco: ' + content.risco);
     PLAN_PHASES.forEach((p) => {
       lines.push('', p.label.toUpperCase() + ' (' + p.hint + ')');
@@ -5485,6 +6279,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
 
   function openModal(title, html, onMount) {
+    /* Container novo a cada abertura: descarta os listeners da tela anterior
+       (senão cada re-render duplicava o clique e criava jogadores repetidos). */
+    if (modalBody.parentNode) {
+      const fresh = modalBody.cloneNode(false);
+      modalBody.replaceWith(fresh);
+      modalBody = fresh;
+    }
     currentModal = { title, html, onMount };
     modalTitle.textContent = title;
     modalBody.innerHTML = html;
@@ -5496,7 +6297,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   }
   function closeModal() {
     if (aiKeyPromptResolve) settleKeyPrompt(false);
-    if (currentModal && currentModal.kind === 'ai') cleanupAiVideo();
+    if (currentModal && currentModal.kind === 'ai') {
+      flushAiKeySave({ silent: true });
+      cleanupAiVideo();
+    }
     modal.hidden = true;
     modalBody.innerHTML = '';
     currentModal = null;
@@ -5793,13 +6597,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     toast('Treino aberto');
   }
 
-  function startNewBoard(withFormation) {
+  function startNewBoard(withSquad) {
     stopPlayback(false);
-    if (withFormation) {
+    if (withSquad) {
       const demo = demoBoard();
       demo.frames = [];
       demo.drawings = [];
-      demo.title = 'Nova formação';
+      demo.title = 'Novo treino';
       board = demo;
     } else {
       board = normalizeBoard({ title: 'Novo treino', players: [], items: [], drawings: [], frames: [], prefs: defaultPrefs() });
@@ -6037,17 +6841,85 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     });
   }
 
+  const GUIDE_ROWS = {
+    topo: [
+      ['<path d="M5 4h11l3 3v13H5Z"/><path d="M8 4v6h8V4"/><path d="M8 15h8"/>', 'Salvar', 'Guarda o treino atual no seu aparelho (navegador). Não vai para a internet.'],
+      ['<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>', 'Meus treinos', 'Abre a lista de treinos salvos: abrir, duplicar, renomear ou excluir.'],
+      ['<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/>', 'Exportar', 'Gera uma imagem PNG (para WhatsApp), um arquivo JSON (backup) ou o plano em texto.'],
+      ['<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.6c2.8.2 5 2.1 5.5 5.4"/>', 'Ao vivo', 'Mostra a mesma prancheta em dois aparelhos ao mesmo tempo (precisa do servidor ligado).'],
+      ['<path d="m12 3 1.8 4.9L19 10l-5.2 2.1L12 17l-1.8-4.9L5 10l5.2-2.1Z"/>', 'Analisar vídeo (IA)', 'Manda quadros do vídeo para o Gemini e recebe o esquema, as setas e um relatório. A chave fica guardada no aparelho e volta sozinha.'],
+      ['<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>', 'Apresentar', 'Tela cheia, só o campo: ideal para mostrar na TV ou no telão do vestiário.'],
+      ['<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/>', 'Ajuda (?)', 'Abre este guia com a explicação de cada botão.'],
+      ['<path d="M4 7h16M4 12h16M4 17h16"/>', 'Menu (☰)', 'Novo treino com o time ou vazio, importar JSON, desfazer e bloquear o app.']
+    ],
+    ferramentas: [
+      ['<path d="m5 3 14 8-6 1.6L10 19Z"/>', 'Selecionar (seta)', 'Toque em um jogador ou item para editar. Arraste para mover pelo campo.'],
+      ['<path d="M8 4h8l-1 5 4 10H5L9 9Z"/>', 'Camisa azul', 'Adiciona um jogador do seu time (Taquarussu).'],
+      ['<path d="M8 4h8l-1 5 4 10H5L9 9Z"/>', 'Camisa vermelha', 'Adiciona um jogador do time adversário.'],
+      ['<circle cx="12" cy="12" r="8"/><path d="m12 8 3 2-1 4h-4l-1-4Z"/>', 'Bola', 'Adiciona a bola no ponto que você tocar.'],
+      ['<path d="M12 4l8 16H4Z"/>', 'Cone', 'Adiciona um cone para estações de treino.'],
+      ['<rect x="4" y="8" width="16" height="8" rx="2"/><path d="M4 12h16"/>', 'Barreira', 'Adiciona um obstáculo (barreira/homem de pau).'],
+      ['<path d="M4 18C4 10 10 6 19 6"/><path d="m14.5 3 5 3-3 5"/>', 'Seta sólida', 'Movimento com bola, do jogador para onde ele vai.'],
+      ['<path d="M4 18C4 10 10 6 19 6" stroke-dasharray="3 3"/><path d="m14.5 3 5 3-3 5"/>', 'Seta tracejada', 'Movimento sem bola ou a segunda opção da jogada.'],
+      ['<path d="m4 16 8.5-8.5a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L15 19H8Z"/><path d="M8 19h12"/>', 'Borracha', 'Apaga a seta, o cone ou a peça que você tocar.'],
+      ['<path d="M12 3 3 8l9 5 9-5Z"/><path d="m3 12 9 5 9-5"/>', 'Trocar vista', 'Alterna entre 3D, vista tática de cima e topo reto.'],
+      ['<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>', 'Painel (engrenagem)', 'Abre e fecha o painel de ajustes do lado direito.']
+    ],
+    baixo: [
+      ['<path d="M7 4l13 8-13 8Z"/>', 'Reproduzir', 'Toca a jogada em 3D, passando de um quadro para o outro. Toque de novo para pausar.'],
+      ['<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>', 'Repetir', 'Deixa a animação em loop até você pausar.'],
+      ['<path d="M12 5v14M5 12h14"/>', 'Quadro (+)', 'Guarda a posição atual dos jogadores como um novo quadro da jogada.'],
+      ['<path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/>', 'Atualizar', 'Salva as mudanças que você fez no quadro que está selecionado.'],
+      ['<path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>', 'Lixeira', 'Apaga o quadro selecionado.'],
+      ['<path d="M4 6h16M4 12h10M4 18h7"/>', 'Números 1, 2, 3…', 'São os quadros da jogada. Toque em um para voltar a ele.']
+    ],
+    painel: [
+      ['<circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/>', 'Seleção', 'Ajusta nome, número, time e goleiro do jogador escolhido. Duplicar e remover ficam aqui.'],
+      ['<path d="M4 19V5"/><path d="M4 5h11l-2 3 2 3H4"/>', 'Nome do técnico', 'Aparece no plano, no histórico e na imagem exportada.'],
+      ['<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M4 20c0-3 1.5-5 3-5s3 2 3 5M14 20c0-3 1.5-5 3-5s3 2 3 5"/>', 'Nomes e cores dos times', 'Toque na bolinha para trocar a cor e escreva o nome no campo ao lado.'],
+      ['<path d="M4 20h16"/><path d="M7 20V9M12 20V4M17 20v-7"/>', 'Esquema tático', 'Ao escolher, o esquema já é aplicado nos dois times automaticamente.'],
+      ['<circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M17 8h4M17 12h4M17 16h4"/>', 'Editar elenco', 'Troca nome e número de todos os jogadores de uma vez.'],
+      ['<path d="M4 6h6v12H4z"/><path d="M14 6h6v12h-6z"/><path d="M10 12h4"/>', 'Escalação e banco', 'Titulares, reservas, substituição e comissão técnica. Toque em “Entrar” e depois em “Sai”.'],
+      ['<path d="M4 19V5"/><path d="M4 5h11l-2 3 2 3H4"/><path d="M20 5v14"/>', 'Plano do técnico', 'Objetivo, força, risco e instruções por fase (construção, ataque, pressão e defesa).'],
+      ['<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>', 'Campo e câmera', 'Vista, nomes no campo, sombras, tema dia/noite e botão para centralizar a câmera.']
+    ]
+  };
+
+  function guideRows(list) {
+    return '<div class="guide-group">' + list.map((row) => (
+      '<div class="guide-row">' +
+      '<span class="guide-icon"><svg viewBox="0 0 24 24">' + row[0] + '</svg></span>' +
+      '<span><b>' + row[1] + '</b>' + row[2] + '</span>' +
+      '</div>'
+    )).join('') + '</div>';
+  }
+
   function openHelpModal() {
-    openModal('Ajuda e atalhos', `
-      <ul class="feature-list">
-        <li><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3.2"/></svg></span><span><strong>Campo society 7 em 3D</strong> — 1 goleiro + 6, proporção real de 60 × 40 m, gols, traves e placas. Arraste o fundo para girar e use a pinça para aproximar.</span></li>
-        <li><span class="fi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/></svg></span><span><strong>Jogadores com nome e número</strong> — adicione casa/visitante, edite no painel, duplique ou remova. Tudo arrastável com mouse ou toque.</span></li>
-        <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 18C4 10 10 6 19 6"/><path d="m14.5 3 5 3-3 5"/></svg></span><span><strong>Setas de movimentação</strong> — sólidas ou tracejadas, desenhadas à mão livre no gramado, com ponta de seta em 3D.</span></li>
-        <li><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4M16 6V4M3 10h18"/></svg></span><span><strong>Quadros-chave animados</strong> — capture quadros, atualize posições e reproduza a jogada com interpolação suave, velocidade e repetição.</span></li>
-        <li><span class="fi"><svg viewBox="0 0 24 24"><path d="m4 16 8.5-8.5a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L15 19H8Z"/><path d="M8 19h12"/></svg></span><span><strong>Cones, obstáculos e bola</strong> — monte estações de treino e desenhe circuitos.</span></li>
-        <li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></span><span><strong>Salvar, PNG, JSON e ao vivo</strong> — treinos ficam no navegador; exporte imagem ou arquivo e compartilhe a edição em tempo real.</span></li>
-      </ul>
-      <h3>Atalhos</h3>
+    openModal('Guia — o que cada botão faz', `
+      <h3>Em 4 passos</h3>
+      <ol class="guide-steps">
+        <li><strong>Arraste</strong> os jogadores para montar a formação. O time do Taquarussu já vem em campo.</li>
+        <li>Escolha uma <strong>seta</strong> e arraste no gramado para desenhar a movimentação.</li>
+        <li>Toque em <strong>Quadro (+)</strong> para guardar o momento e em <strong>Atualizar</strong> depois de mexer.</li>
+        <li>Use o <strong>play</strong> para ver a jogada animada e <strong>Salvar</strong> para não perder.</li>
+      </ol>
+
+      <h3>Barra de cima</h3>
+      ${guideRows(GUIDE_ROWS.topo)}
+
+      <h3>Ferramentas da esquerda</h3>
+      ${guideRows(GUIDE_ROWS.ferramentas)}
+
+      <h3>Barra de baixo (quadros)</h3>
+      ${guideRows(GUIDE_ROWS.baixo)}
+
+      <h3>Painel da direita</h3>
+      ${guideRows(GUIDE_ROWS.painel)}
+
+      <h3>Esquemas prontos</h3>
+      <p>Os esquemas são aplicados sozinhos nos dois times assim que você escolhe. Todos são para <strong>1 goleiro + 6 na linha</strong>. Os marcados como <strong>moderno</strong> são os mais usados hoje: <strong>3-3-0</strong> (bloco alto), <strong>1-2-1-2</strong> (losango) e <strong>2-4-0</strong> (falso 9). Nenhum esquema é infalível: ajuste a altura e as setas conforme o adversário.</p>
+
+      <h3>Atalhos do teclado</h3>
       <div class="help-grid">
         <div class="help-item"><kbd>V</kbd> Selecionar / mover</div>
         <div class="help-item"><kbd>A</kbd> Seta sólida</div>
@@ -6060,8 +6932,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         <div class="help-item"><kbd>Esc</kbd> Fechar / sair</div>
         <div class="help-item"><kbd>+</kbd> / <kbd>−</kbd> Zoom</div>
       </div>
-      <h3>Celular</h3>
-      <p>Gire o aparelho para a horizontal para uma visão mais ampla. Um dedo no fundo gira a câmera, dois dedos fazem zoom e o toque direto no jogador move a peça. O painel abre pelo botão de ajustes ou pelo selo de seleção.</p>
+
+      <h3>No celular</h3>
+      <p>Um dedo no fundo gira a câmera, dois dedos fazem zoom (pinça) e o toque direto no jogador arrasta a peça. A barra de ferramentas fica embaixo; o painel abre pela engrenagem ou tocando no selo do jogador. Deitado (horizontal) você vê mais campo.</p>
+      <p class="muted small">Dica: se duas peças ficarem muito juntas, o app afasta sozinho ao soltar — cada jogador tem um espaço mínimo garantido.</p>
     `);
   }
 
@@ -6155,6 +7029,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (aiBtn) aiBtn.addEventListener('click', openAiModal);
     $('#btn-collab').addEventListener('click', openCollabModal);
     $('#btn-help').addEventListener('click', openHelpModal);
+    const openGuideBtn = $('#btn-open-guide');
+    if (openGuideBtn) openGuideBtn.addEventListener('click', openHelpModal);
     $('#btn-present').addEventListener('click', enterPresentation);
     $('#live-badge').addEventListener('click', openCollabModal);
     $('#btn-menu').addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
@@ -6179,12 +7055,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       else if (act === 'collab') openCollabModal();
       else if (act === 'present') enterPresentation();
       else if (act === 'plan') openTacticalPlan();
+      else if (act === 'lineup') openLineupModal();
       else if (act === 'help') openHelpModal();
       else if (act === 'lock' && window.TaticaGate && window.TaticaGate.lock) window.TaticaGate.lock();
       else if (act === 'import') fileImport.click();
       else if (act === 'undo') undo();
       else if (act === 'new') {
-        if (confirm('Criar um novo treino em branco? O treino atual continua salvo em Meus treinos.')) startNewBoard(false);
+        if (confirm('Criar um novo treino com o time do Taquarussu em campo? O treino atual continua salvo em Meus treinos.')) startNewBoard(true);
+      } else if (act === 'new-empty') {
+        if (confirm('Criar um treino vazio, sem jogadores? O treino atual continua salvo em Meus treinos.')) startNewBoard(false);
       }
     });
 
@@ -6252,10 +7131,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       formationSelect.addEventListener('change', () => {
         const key = formationSelect.value;
         if (!FORMATIONS[key]) return;
-        board.prefs.formation = key;
-        refreshTeamCard();
-        scheduleSave();
-        scheduleBroadcast();
+        // Automático: ao escolher, o esquema já entra no campo nos dois times.
+        applyFormation(key);
       });
     }
     const applyFormationBtn = $('#btn-apply-formation');
@@ -6264,6 +7141,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     }
     const rosterBtn = $('#btn-roster');
     if (rosterBtn) rosterBtn.addEventListener('click', openRosterModal);
+    const lineupBtn = $('#btn-lineup');
+    if (lineupBtn) lineupBtn.addEventListener('click', openLineupModal);
     const planBtn = $('#btn-plan');
     if (planBtn) planBtn.addEventListener('click', () => openTacticalPlan());
     const coachInput = $('#coach-name');
@@ -6285,6 +7164,26 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       });
       el.addEventListener('input', () => setTeamColor(el.dataset.teamColor, el.value));
       el.addEventListener('change', () => { el.dataset.hist = ''; });
+    });
+
+    $$('#panel input[data-team-name]').forEach((el) => {
+      el.addEventListener('focus', () => {
+        if (!el.dataset.hist) { pushHistory(); el.dataset.hist = '1'; }
+      });
+      el.addEventListener('input', () => {
+        const key = el.dataset.teamName === 'away' ? 'away' : 'home';
+        board.prefs.teamNames[key] = normTeamName(el.value, '');
+        refreshTeamCard();
+        updateInspector();
+        scheduleSave();
+        scheduleBroadcast();
+      });
+      el.addEventListener('blur', () => {
+        el.dataset.hist = '';
+        board.prefs.teamNames[el.dataset.teamName === 'away' ? 'away' : 'home'] =
+          normTeamName(el.value, TEAM_DEFAULT_NAMES[el.dataset.teamName === 'away' ? 'away' : 'home']);
+        refreshTeamCard();
+      });
     });
 
     $$('[data-quick]').forEach((b) => {
@@ -6520,6 +7419,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       updateSelectionPill();
       updateHistoryButtons();
       saveDraft();
+      maybeShowFirstGuide();
 
       const sala = new URLSearchParams(window.location.search).get('sala');
       if (sala) {
@@ -6547,6 +7447,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   }
 
   let appStarted = false;
+  const GUIDE_SEEN_KEY = 'tatica3d.guide.seen.v1';
+  /* Na primeira vez que o app abre, mostra o guia dos botões. */
+  function maybeShowFirstGuide() {
+    try {
+      if (window.localStorage.getItem(GUIDE_SEEN_KEY)) return;
+      window.localStorage.setItem(GUIDE_SEEN_KEY, '1');
+    } catch (_) { return; }
+    window.setTimeout(() => { openHelpModal(); }, 900);
+  }
   function startApp() {
     if (appStarted) return;
     if (window.TaticaGate && window.TaticaGate.locked) {
