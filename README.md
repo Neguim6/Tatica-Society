@@ -7,11 +7,11 @@ Prancheta tática **em 3D** para society 7 (1 goleiro + 6), feita para funcionar
 | **hnkatze/TacticBoard** | Campo society nas proporções corretas (60 × 40 m), jogadores arrastáveis com número e nome, setas sólidas e tracejadas, salvamento no navegador e exportação em imagem. |
 | **gljubojevic/tactics-board** | Animação por quadros-chave, cones e obstáculos, salvamento/abertura em JSON e exportação PNG. |
 | **Jorgardos-Tactics-Board** | Animações fluidas de movimentação com interpolação suave, velocidade ajustável e arquivos leves para compartilhar com a equipe. |
-| **spyderkam/Tactics-Board** | Colaboração em tempo real: várias pessoas veem as peças e a movimentação simultaneamente, usando o servidor local incluído. |
+| **spyderkam/Tactics-Board** | Compartilhamento em tempo real: celular e tablet veem as peças e a movimentação simultaneamente (WebRTC, sem servidor próprio). |
 
 ## Como rodar
 
-### Opção 1 — servidor local (recomendado, ativa colaboração)
+### Opção 1 — servidor local (opcional)
 
 ```bash
 node server.js
@@ -31,7 +31,7 @@ PORT=3000 node server.js            # macOS / Linux
 
 ### Opção 2 — abrir direto
 
-Dê dois cliques em `index.html`. O arquivo é autocontido (CSS e JavaScript embutidos), então o app abre igual mesmo sem servidor. No computador, tudo funciona (3D, salvar, exportar, animar), exceto a colaboração ao vivo, que precisa do `server.js`. Em celulares, abrir uma pasta local pelo navegador é limitado: a criptografia e o PWA podem não funcionar, então use o GitHub Pages.
+Dê dois cliques em `index.html`. O arquivo é autocontido (CSS e JavaScript embutidos), então o app abre igual mesmo sem servidor. No computador, tudo funciona (3D, salvar, exportar, animar). O compartilhamento ao vivo usa internet nos dois aparelhos; para o modo offline completo (PWA e senha), use o GitHub Pages.
 
 ### Opção 3 — celular (recomendado)
 
@@ -63,7 +63,7 @@ Se aparecer **“Atualize ou torne este repositório público para habilitar as 
 
 Depois de tornar público, se o workflow não aparecer, use **Source: Deploy from a branch → branch `main` → pasta `/ (root)`**. O app é estático e funciona igual.
 
-O service worker e o PWA continuam funcionando no Pages porque o site é servido por HTTPS. A colaboração ao vivo (`server.js` + SSE) não roda no Pages; para usá-la, rode o servidor localmente ou publique o `server.js` em um serviço Node.
+O service worker e o PWA continuam funcionando no Pages porque o site é servido por HTTPS. O compartilhamento ao vivo usa **WebRTC (PeerJS)** e também funciona no Pages: os dois aparelhos precisam de internet e o app deve continuar aberto no aparelho que criou a sala. Não é preciso `server.js` para isso.
 
 Se o repositório for público, qualquer pessoa vê o código e o hash da senha de abertura. O app foi feito para uso pessoal/comissão: não publique dados sensíveis no repositório. Para GitHub Pages em repositório privado, é necessário um plano GitHub compatível.
 
@@ -94,7 +94,7 @@ Como o app é client-side, isso protege contra leitura casual do armazenamento, 
 - **Câmeras**: vista 3D, vista tática e vista de topo. Arraste o fundo para orbitar, use a roda ou a pinça para zoom.
 - **Salvar treinos** no navegador, exportar/importar **JSON** e gerar **PNG em alta resolução** com o nome do treino e do técnico.
 - **Apresentação** em tela cheia para mostrar à equipe.
-- **Ao vivo**: crie uma sala, copie o link e edite junto com a comissão técnica.
+- **Compartilhar ao vivo**: crie a sala no celular, toque em **Convidar tablet**, abra o link no tablet e trabalhe nos dois aparelhos com a mesma prancheta.
 - **Desfazer/refazer**, atalhos de teclado, tema dia/noite, sombras e nomes opcionais.
 
 ## Análise de vídeo com IA
@@ -170,7 +170,7 @@ Edite sempre `src/index.html`, `css/app.css` e `js/*.js`; depois rode o build pa
 - A cena usa **Three.js** com sombras, texturas geradas em canvas e tokens 3D com nome/número. Nada de imagens externas.
 - A animação interpola posições entre quadros e faz crossfade das setas. A duração é ajustável em 0,5×, 1×, 1,5× e 2×.
 - O salvamento usa `localStorage`; o JSON é a fonte portátil para backup e envio.
-- A colaboração usa **Server-Sent Events** (`/api/room/:codigo/stream`) e `POST` de estado. O servidor guarda o último estado da sala em memória; salas vazias expiram em 2 h.
+- O compartilhamento ao vivo usa **WebRTC via PeerJS**: o aparelho que cria a sala é o anfitrião e retransmite o estado (jogadores, itens, desenhos e quadros) para os convidados. O PeerJS Cloud entra só como sinalizador; a prancheta trafega direto entre os aparelhos. Sem internet nos dois lados, use exportar/importar JSON.
 - O PNG é renderizado em resolução ampliada e recebe uma tarja com o nome do treino e a data.
 - A análise de vídeo usa a API `generateContent` do Google Gemini com os quadros extraídos em canvas. A resposta é validada e convertida para o mesmo formato de quadro do app (jogadores, bola e setas).
 - Para trocar as cores dos times, use o cartão **Times e esquema** no painel. Para mudar o tamanho do campo, edite `FIELD` (as marcações do gramado se ajustam).
