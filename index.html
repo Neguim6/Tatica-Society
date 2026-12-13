@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- Arquivo gerado por node build.js em 2026-12-12.
+<!-- Arquivo gerado por node build.js em 2026-12-13.
      Edite src/index.html, css/app.css e js/*.js e rode o build de novo.
-     Fontes embutidas: css/app.css (62 kB), js/lock.js (14 kB), js/three.min.js (654 kB), js/peerjs.min.js (85 kB), js/app.js (237 kB) -->
+     Fontes embutidas: css/app.css (62 kB), js/lock.js (14 kB), js/three.min.js (654 kB), js/peerjs.min.js (85 kB), js/app.js (248 kB) -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -4685,10 +4685,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         <p>Envie um ou mais vídeos do jogo (ou links do YouTube). A IA lê o momento do jogo, escolhe o esquema do Taquarussu, posiciona os dois times, desenha as movimentações e já diz o que fazer para atacar e defender.</p>
       </div>
       <label class="ai-drop" id="ai-drop">
-        <input id="ai-video-input" type="file" accept="video/*" multiple hidden />
+        <input id="ai-video-input" type="file" accept="video/*,.mkv,.avi,.wmv,.flv,.f4v,.mpg,.mpeg,.3gp,.3g2,.ts,.mts,.m2ts,.mxf,.divx,.vob,.rm,.rmvb,.asf" multiple hidden />
         <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
         <strong>Escolher vídeos</strong>
-        <span id="ai-file-label">MP4, WebM ou MOV · até ${MAX_AI_SOURCES} fontes · os arquivos ficam no seu aparelho</span>
+        <span id="ai-file-label">Qualquer formato (MP4, MOV, AVI, MKV, WMV, WebM…) · até ${MAX_AI_SOURCES} fontes</span>
       </label>
       <div class="ai-yt">
         <input id="ai-yt-input" type="url" placeholder="Cole o link do YouTube (watch, youtu.be ou shorts)" autocomplete="off" autocapitalize="off" spellcheck="false" />
@@ -4746,7 +4746,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         </div>
       </div>
       <p class="ai-help">Crie sua chave no <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (aistudio.google.com/apikey) e cole aqui. Ela fica mascarada na tela e é guardada neste aparelho com <b>AES-256-GCM</b>, voltando sozinha quando você abrir o app de novo. Para revelar a chave, o app pede a senha.</p>
-      <p class="ai-replace-note">A análise cria quadros novos e substitui os quadros atuais do treino. Você pode desfazer com Ctrl+Z. Links do YouTube precisam ser de vídeos públicos; o Google envia o vídeo direto para o Gemini.</p>
+      <p class="ai-replace-note">A análise cria quadros novos e substitui os quadros atuais do treino. Você pode desfazer com Ctrl+Z. Links do YouTube precisam ser de vídeos públicos; o Google envia o vídeo direto para o Gemini. Se o navegador não conseguir ler o formato do arquivo (AVI, MKV, WMV…), o vídeo é enviado ao Gemini pelo Files API.</p>
       <label class="check-row">
         <input id="ai-remember" type="checkbox" ${remember ? 'checked' : ''} />
         <span>Guardar a chave neste aparelho (AES-256-GCM) e restaurar ao abrir</span>
@@ -4771,7 +4771,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (label) {
       label.textContent = ai.sources.length
         ? ai.sources.length + ' de ' + MAX_AI_SOURCES + ' fontes · toque no X para remover'
-        : 'MP4, WebM ou MOV · até ' + MAX_AI_SOURCES + ' fontes · os arquivos ficam no seu aparelho';
+        : 'Qualquer formato · até ' + MAX_AI_SOURCES + ' fontes · os arquivos ficam no seu aparelho';
     }
     if (list) {
       list.hidden = !ai.sources.length;
@@ -4788,6 +4788,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (btn) btn.disabled = ai.busy || !ai.sources.length;
   }
 
+  const VIDEO_EXT_RE = /\.(mp4|m4v|mov|qt|webm|ogv|ogg|avi|mkv|wmv|asf|flv|f4v|mpg|mpeg|mpe|m2v|3gp|3g2|ts|mts|m2ts|mxf|divx|vob|rm|rmvb|dat|amv|m4s)$/i;
+  function isVideoFile(file) {
+    if (!file) return false;
+    if (/^video\//i.test(String(file.type || ''))) return true;
+    return VIDEO_EXT_RE.test(String(file.name || ''));
+  }
+
   function addAiSources(files) {
     if (!files || !files.length) return;
     hideAiError();
@@ -4796,8 +4803,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         showAiError('Máximo de ' + MAX_AI_SOURCES + ' fontes por análise. Remova uma para adicionar outra.');
         return;
       }
-      if (!/^video\//i.test(file.type || '') && !/\.(mp4|webm|mov|m4v|ogv|ogg)$/i.test(file.name || '')) {
-        showAiError('“' + (file.name || 'arquivo') + '” não é um vídeo (MP4, WebM ou MOV).');
+      if (!isVideoFile(file)) {
+        showAiError('“' + (file.name || 'arquivo') + '” não parece ser um vídeo. Escolha um arquivo de vídeo.');
         return;
       }
       if (ai.sources.some((s) => s.type === 'file' && s.name === file.name && s.size === file.size)) return;
@@ -5114,10 +5121,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     const linkCount = Math.max(0, Number(links) || 0);
     const sources = [];
     if (count > 0) sources.push(count + ' quadro(s) de vídeo(s) local(is)');
-    if (linkCount > 0) sources.push(linkCount + ' vídeo(s) do YouTube');
+    if (linkCount > 0) sources.push(linkCount + ' vídeo(s) enviado(s) (arquivo ou YouTube)');
     return [
       'Você é um analista tático profissional de futebol society 7 (campo de 60 × 40 m) e vai ajudar a comissão técnica do Taquarussu Sport Clube, que é o time da casa.',
-      'Analise as fontes enviadas (' + (sources.join(' + ') || 'quadros do vídeo') + '), em ordem cronológica. Se houver vídeos do YouTube, assista e escolha você os melhores momentos. Considere momento do jogo, formação, linhas, marcação, amplitude, bola e movimentações.',
+      'Analise as fontes enviadas (' + (sources.join(' + ') || 'quadros do vídeo') + '), em ordem cronológica. Se houver vídeos (arquivo ou YouTube), assista e escolha você os melhores momentos. Considere momento do jogo, formação, linhas, marcação, amplitude, bola e movimentações.',
       'Além de descrever, TOME DECISÃO: diga qual esquema o Taquarussu deve usar de acordo com o que está acontecendo no jogo e o que o time deve fazer agora para atacar, defender e pressionar.',
       'Responda APENAS com um objeto JSON válido, em português, sem markdown, seguindo exatamente este formato:',
       '{"resumo":"...","leitura_do_jogo":"...","acao_imediata":"...","confianca":0.0,"esquema":"2-3-1","cores":{"casa":"#rrggbb","visitante":"#rrggbb"},"quadros":[{"nome":"...","tempo":0.0,"casa":[{"numero":1,"nome":"","goleiro":true,"x":0.06,"y":0.5}],"visitante":[],"bola":{"x":0.5,"y":0.5},"setas":[{"estilo":"solida","pontos":[{"x":0.5,"y":0.5},{"x":0.6,"y":0.4}]}]}],"relatorio":{"leitura_do_jogo":"...","acao_imediata":"...","pontos_fortes":["..."],"riscos":["..."],"recomendacoes":["..."],"linhas_de_passe":["..."]}}',
@@ -5224,11 +5231,96 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     }
   }
 
-  async function callGemini(frames, links, model, key) {
+  /* ───────── vídeos em qualquer formato: envio direto ao Gemini ───────── */
+  const VIDEO_MIME_BY_EXT = {
+    mp4: 'video/mp4', m4v: 'video/mp4', m4s: 'video/mp4',
+    mov: 'video/mov', qt: 'video/mov',
+    webm: 'video/webm', ogv: 'video/ogg', ogg: 'video/ogg',
+    avi: 'video/avi', divx: 'video/avi', vob: 'video/mpeg',
+    wmv: 'video/wmv', asf: 'video/wmv',
+    flv: 'video/x-flv', f4v: 'video/x-flv',
+    mpg: 'video/mpeg', mpeg: 'video/mpeg', mpe: 'video/mpeg', m2v: 'video/mpeg',
+    '3gp': 'video/3gpp', '3g2': 'video/3gpp2',
+    mkv: 'video/x-matroska', mxf: 'video/mxf', ts: 'video/mp2t', mts: 'video/mp2t', m2ts: 'video/mp2t'
+  };
+
+  function videoMime(file) {
+    const type = String((file && file.type) || '').toLowerCase();
+    const ext = String((file && file.name) || '').split('.').pop().toLowerCase();
+    if (type && type !== 'application/octet-stream') {
+      if (type === 'video/quicktime') return 'video/mov';
+      return type;
+    }
+    return VIDEO_MIME_BY_EXT[ext] || 'video/mp4';
+  }
+
+  async function geminiUploadError(res) {
+    let msg = '';
+    try { const d = await res.json(); msg = (d && d.error && d.error.message) || ''; } catch (_) { /* sem corpo */ }
+    return new Error('Não foi possível enviar o vídeo ao Gemini (' + res.status + ').' + (msg ? ' ' + msg.slice(0, 180) : ''));
+  }
+
+  async function waitGeminiFile(name, key, onProgress) {
+    const url = 'https://generativelanguage.googleapis.com/v1beta/' + name;
+    for (let i = 0; i < 40; i++) {
+      await new Promise((r) => window.setTimeout(r, 1200 + i * 300));
+      const res = await fetch(url, { headers: { 'x-goog-api-key': key } });
+      if (!res.ok) throw await geminiUploadError(res);
+      const info = await res.json();
+      if (info && info.state === 'ACTIVE') return info;
+      if (info && info.state === 'FAILED') throw new Error('O Google não conseguiu processar este vídeo. Prefira MP4.');
+      if (onProgress) onProgress('O Google está processando o vídeo…');
+    }
+    throw new Error('O processamento do vídeo demorou demais. Tente um vídeo mais curto.');
+  }
+
+  async function uploadVideoToGemini(file, key, onProgress) {
+    const mimeType = videoMime(file);
+    if (onProgress) onProgress('Enviando “' + (file.name || 'vídeo') + '” ao Gemini…');
+    const start = await fetch('https://generativelanguage.googleapis.com/upload/v1beta/files', {
+      method: 'POST',
+      headers: {
+        'x-goog-api-key': key,
+        'X-Goog-Upload-Protocol': 'resumable',
+        'X-Goog-Upload-Command': 'start',
+        'X-Goog-Upload-Header-Content-Length': String(file.size || 0),
+        'X-Goog-Upload-Header-Content-Type': mimeType,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ file: { display_name: String(file.name || 'video').slice(0, 120) } })
+    });
+    if (!start.ok) throw await geminiUploadError(start);
+    const uploadUrl = start.headers.get('X-Goog-Upload-URL') || start.headers.get('x-goog-upload-url');
+    if (!uploadUrl) throw new Error('O Google não liberou o envio do vídeo. Tente novamente.');
+    const up = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: {
+        'X-Goog-Upload-Offset': '0',
+        'X-Goog-Upload-Command': 'upload, finalize',
+        'Content-Type': 'application/octet-stream'
+      },
+      body: file
+    });
+    if (!up.ok) throw await geminiUploadError(up);
+    const data = await up.json();
+    let info = data && data.file;
+    if (!info) throw new Error('O envio do vídeo não retornou arquivo.');
+    if (info.state === 'PROCESSING') info = await waitGeminiFile(info.name, key, onProgress);
+    if (info.state && info.state !== 'ACTIVE') throw new Error('O Google não conseguiu processar este vídeo. Prefira MP4.');
+    if (!info.uri) throw new Error('O Google não retornou o endereço do vídeo enviado.');
+    return {
+      uri: info.uri,
+      mimeType: info.mimeType || mimeType,
+      label: file.name || 'vídeo'
+    };
+  }
+
+  async function callGemini(frames, links, model, key, uploaded) {
     const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
       encodeURIComponent(model) + ':generateContent';
     const list = Array.isArray(links) ? links : [];
-    const parts = [{ text: buildAiPrompt(frames.length, list.length) }];
+    const vids = Array.isArray(uploaded) ? uploaded : [];
+    const parts = [{ text: buildAiPrompt(frames.length, list.length + vids.length) }];
     frames.forEach((f, i) => {
       parts.push({ text: 'Quadro ' + (i + 1) + ' · ' + f.time.toFixed(1) + 's' + (f.origin ? ' · ' + f.origin : '') });
       parts.push({ inlineData: { mimeType: 'image/jpeg', data: f.base64 } });
@@ -5236,6 +5328,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     list.forEach((l, i) => {
       parts.push({ text: 'Vídeo do YouTube ' + (i + 1) + ' · ' + (l.name || l.url) });
       parts.push({ fileData: { fileUri: l.url } });
+    });
+    vids.forEach((v, i) => {
+      parts.push({ text: 'Vídeo enviado ' + (i + 1) + ' · ' + (v.label || 'arquivo') });
+      parts.push({ fileData: { mimeType: v.mimeType, fileUri: v.uri } });
     });
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), 240000);
@@ -5287,17 +5383,117 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         ? 'O conteúdo foi bloqueado pela IA (' + blocked + '). Tente outro trecho do vídeo.'
         : 'A IA não retornou resposta. Tente novamente.');
     }
-    const text = ((cand.content && cand.content.parts) || [])
-      .map((p) => p.text || '').join('').trim();
+    /* Modelos com "pensamento" devolvem partes marcadas com thought:true.
+       Elas não são a resposta e às vezes repetem o exemplo de JSON do prompt. */
+    const respParts = (cand.content && cand.content.parts) || [];
+    const answerParts = respParts.filter((p) => p && !p.thought);
+    const text = (answerParts.length ? answerParts : respParts)
+      .map((p) => (p && p.text) || '').join('').trim();
     if (!text) throw new Error('A IA retornou uma resposta vazia. Tente novamente.');
-    const clean = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-    let parsed = null;
-    try { parsed = JSON.parse(clean); } catch (_) {
-      const match = clean.match(/\{[\s\S]*\}/);
-      if (match) { try { parsed = JSON.parse(match[0]); } catch (_) { parsed = null; } }
+    const parsed = parseAiJson(text);
+    if (!parsed) {
+      const cut = String(cand.finishReason || '').toUpperCase() === 'MAX_TOKENS';
+      throw new Error(cut
+        ? 'A resposta da IA ficou longa demais e foi cortada. Tente de novo com menos vídeos ou menos quadros.'
+        : 'A IA respondeu em um formato inesperado. Tente novamente.');
     }
-    if (!parsed) throw new Error('A IA respondeu em um formato inesperado. Tente novamente.');
     return parsed;
+  }
+
+  /* Lê o JSON da IA mesmo com texto antes/depois, blocos ```json, partes de
+     "pensamento" repetindo o exemplo do prompt ou resposta cortada no fim. */
+  function parseAiJson(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return null;
+    const tryParse = (s) => {
+      const clean = String(s || '').trim();
+      try { return JSON.parse(clean); } catch (_) { /* tenta sem vírgula sobrando */ }
+      try { return JSON.parse(clean.replace(/,\s*([}\]])/g, '$1')); } catch (_) { return null; }
+    };
+    const direct = tryParse(text);
+    if (direct && typeof direct === 'object') return direct;
+    const body = text.replace(/```[a-z]*\s*/gi, '').replace(/```/g, '');
+
+    const candidates = [];
+    let depth = 0, start = -1, inStr = false, esc = false;
+    for (let i = 0; i < body.length; i++) {
+      const c = body[i];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === '\\') esc = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') { inStr = true; continue; }
+      if (c === '{' || c === '[') {
+        if (depth === 0) start = i;
+        depth++;
+      } else if ((c === '}' || c === ']') && depth > 0) {
+        depth--;
+        if (depth === 0 && start >= 0) {
+          const obj = tryParse(body.slice(start, i + 1));
+          if (obj && typeof obj === 'object') candidates.push(obj);
+          start = -1;
+        }
+      }
+    }
+    if (candidates.length) {
+      let best = candidates[candidates.length - 1];
+      let bestScore = -1;
+      for (const c of candidates) {
+        const score = aiJsonScore(c);
+        if (score >= bestScore) { bestScore = score; best = c; }
+      }
+      return best;
+    }
+
+    const first = body.search(/[\[{]/);
+    if (first < 0) return null;
+    let tail = body.slice(first);
+    let out = tryParse(repairJson(tail));
+    for (let i = 0; i < 14 && !out; i++) {
+      const cut = tail.lastIndexOf(',');
+      if (cut < 0) break;
+      tail = tail.slice(0, cut);
+      out = tryParse(repairJson(tail));
+    }
+    return out && typeof out === 'object' ? out : null;
+  }
+
+  function aiJsonScore(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 0;
+    let score = 0;
+    const frames = Array.isArray(obj.quadros) ? obj.quadros
+      : Array.isArray(obj.frames) ? obj.frames
+        : Array.isArray(obj.momentos) ? obj.momentos : null;
+    if (frames) score += 4;
+    if (obj.casa || obj.home || obj.visitante || obj.away) score += 2;
+    if (obj.esquema || obj.formation || obj.formacao) score += 2;
+    if (obj.relatorio || obj.report) score += 1;
+    if (obj.resumo || obj.summary) score += 1;
+    return score;
+  }
+
+  /* Fecha string, colchetes e chaves de um JSON cortado no meio. */
+  function repairJson(body) {
+    let out = '', inStr = false, esc = false;
+    const stack = [];
+    for (let i = 0; i < body.length; i++) {
+      const c = body[i];
+      out += c;
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === '\\') esc = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') inStr = true;
+      else if (c === '{' || c === '[') stack.push(c === '{' ? '}' : ']');
+      else if ((c === '}' || c === ']') && stack.length) stack.pop();
+    }
+    if (inStr) out += esc ? '\\"' : '"';
+    while (stack.length) out += stack.pop();
+    return out;
   }
 
   function aiNum(value, fallback) {
@@ -5351,11 +5547,26 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     });
   }
 
+  function aiTeamList(value) {
+    if (Array.isArray(value)) return value;
+    if (value && typeof value === 'object') {
+      if (Array.isArray(value.jogadores)) return value.jogadores;
+      if (Array.isArray(value.players)) return value.players;
+      return Object.keys(value).map((k) => value[k]).filter((x) => x && typeof x === 'object');
+    }
+    return [];
+  }
+
   function aiFrameFrom(raw, index, formation) {
     raw = raw && typeof raw === 'object' ? raw : {};
     const preset = FORMATIONS[formation] || FORMATIONS['2-3-1'];
-    const home = aiTeamFrom(raw.casa || raw.home, 'home', preset);
-    const away = aiTeamFrom(raw.visitante || raw.away, 'away', preset);
+    const jog = raw.jogadores || raw.players || {};
+    const home = aiTeamFrom(
+      aiTeamList(raw.casa || raw.home || raw.time_casa || jog.casa || jog.home), 'home', preset
+    );
+    const away = aiTeamFrom(
+      aiTeamList(raw.visitante || raw.away || raw.time_visitante || jog.visitante || jog.away), 'away', preset
+    );
     const ballRaw = raw.bola || raw.ball || null;
     const items = [normItem({
       id: uid('i_'),
@@ -5383,10 +5594,28 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   function normalizeAiResult(parsed) {
     parsed = parsed && typeof parsed === 'object' ? parsed : {};
-    const rawFormation = parsed.esquema || parsed.formation;
+    /* Alguns modelos embrulham a resposta em {resultado:{...}} ou {analise:{...}}. */
+    if (parsed.resultado && typeof parsed.resultado === 'object' && !Array.isArray(parsed.resultado)) {
+      parsed = parsed.resultado;
+    } else if (parsed.analise && typeof parsed.analise === 'object' && !Array.isArray(parsed.analise)) {
+      parsed = parsed.analise;
+    }
+    const rawFormation = parsed.esquema || parsed.formation || parsed.formacao;
     const formation = FORMATIONS[rawFormation] ? rawFormation : board.prefs.formation;
-    const rawFrames = Array.isArray(parsed.quadros) ? parsed.quadros
-      : Array.isArray(parsed.frames) ? parsed.frames : [];
+    const frameList = (value) => {
+      if (Array.isArray(value)) return value;
+      if (value && typeof value === 'object') {
+        return Object.keys(value).map((k) => value[k]).filter((x) => x && typeof x === 'object');
+      }
+      return [];
+    };
+    let rawFrames = frameList(parsed.quadros);
+    if (!rawFrames.length) rawFrames = frameList(parsed.frames);
+    if (!rawFrames.length) rawFrames = frameList(parsed.momentos);
+    /* Sem "quadros", mas com times no topo: monta um quadro único. */
+    if (!rawFrames.length && (parsed.casa || parsed.home || parsed.visitante || parsed.away)) {
+      rawFrames = [parsed];
+    }
     const frames = rawFrames.slice(0, 5).map((f, i) => aiFrameFrom(f, i, formation));
     if (!frames.length) throw new Error('A IA não retornou quadros. Tente novamente com outro trecho do vídeo.');
     unifyFrameIds(frames);
@@ -5711,7 +5940,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         .map((s) => ({ url: s.url, name: s.name }));
       const per = files.length ? clamp(Math.floor(16 / files.length), 2, count) : 0;
       let frames = [];
-      let failed = 0;
+      const uploadQueue = [];
+      const failedNames = [];
       for (let i = 0; i < files.length; i++) {
         const src = files[i];
         try {
@@ -5724,20 +5954,33 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
             origin: 'vídeo ' + (i + 1) + ': ' + src.name
           })));
         } catch (fileErr) {
-          failed++;
+          /* O navegador não decodifica este formato: manda o vídeo inteiro
+             para o Gemini, que aceita praticamente qualquer formato. */
+          uploadQueue.push(src.file);
         }
       }
       ai.frames = frames;
       if (!alive()) { ai.busy = false; return; }
-      if (!frames.length && !links.length) {
-        throw new Error(files.length > 1
-          ? 'Não foi possível ler os vídeos escolhidos. Prefira MP4/WebM curtos ou use um link do YouTube.'
-          : 'Não foi possível abrir este vídeo. Use MP4, WebM ou MOV.');
+      const uploaded = [];
+      for (let i = 0; i < uploadQueue.length; i++) {
+        try {
+          const info = await uploadVideoToGemini(uploadQueue[i], key, (msg) => {
+            setAiProgress(36 + ((i + 0.4) / Math.max(1, uploadQueue.length)) * 34, msg);
+          });
+          uploaded.push(info);
+        } catch (upErr) {
+          failedNames.push(uploadQueue[i].name || 'vídeo');
+        }
       }
-      if (failed) toast(failed + ' vídeo(s) não puderam ser lidos; a análise seguiu com o restante', 'warn', 4600);
-      setAiProgress(40, 'Enviando ' + frames.length + ' quadros' +
-        (links.length ? ' + ' + links.length + ' link(s) do YouTube' : '') + ' ao Gemini…');
-      const parsed = await callGemini(frames, links, model, key);
+      if (!alive()) { ai.busy = false; return; }
+      if (!frames.length && !links.length && !uploaded.length) {
+        throw new Error('Não foi possível ler nenhum vídeo. Tente um vídeo mais curto, outro formato ou um link do YouTube.');
+      }
+      if (failedNames.length) toast(failedNames.length + ' vídeo(s) não puderam ser enviados; a análise seguiu com o restante', 'warn', 4600);
+      setAiProgress(72, 'Enviando ' + frames.length + ' quadro(s)' +
+        (links.length ? ' + ' + links.length + ' link(s) do YouTube' : '') +
+        (uploaded.length ? ' + ' + uploaded.length + ' vídeo(s)' : '') + ' ao Gemini…');
+      const parsed = await callGemini(frames, links, model, key, uploaded);
       setAiProgress(86, 'Montando esquema, quadros e plano de jogo…');
       const result = normalizeAiResult(parsed);
       ai.busy = false;
