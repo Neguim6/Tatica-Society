@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'tatica-society-3d-v22';
+const CACHE = 'tatica-society-3d-v23';
 const SHELL = [
   './',
   'index.html',

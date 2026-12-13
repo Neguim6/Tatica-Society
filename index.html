@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Arquivo gerado por node build.js em 2026-12-13.
      Edite src/index.html, css/app.css e js/*.js e rode o build de novo.
-     Fontes embutidas: css/app.css (62 kB), js/lock.js (14 kB), js/three.min.js (654 kB), js/peerjs.min.js (85 kB), js/app.js (248 kB) -->
+     Fontes embutidas: css/app.css (62 kB), js/lock.js (14 kB), js/three.min.js (654 kB), js/peerjs.min.js (85 kB), js/app.js (250 kB) -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -2631,7 +2631,36 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     b.frames.forEach((f) => separateBoard(f));
     /* Mesma peça = mesmo id em todos os quadros (play sem peças duplicadas). */
     unifyFrameIds(b.frames);
+    /* Atualiza o elenco antigo de demonstração para o elenco real do Taquarussu. */
+    migrateTaquarussuSquad(b);
     return b;
+  }
+
+  /* Troca os nomes do time de demonstração antigo (Téo, Rafa, Bruno…) pelo
+     elenco real informado, sem tocar em nomes que o técnico já personalizou. */
+  function migrateTaquarussuSquad(b) {
+    if (!b || !Array.isArray(b.players)) return;
+    const home = b.players.filter((p) => p.team === 'home');
+    const oldOnes = home.filter((p) => OLD_DEMO_HOME_NAMES.includes(p.name));
+    if (oldOnes.length < 5) return;
+    const starterByNum = new Map(TAQUARUSSU_STARTERS.map((p) => [p.number, p]));
+    const benchByNum = new Map(TAQUARUSSU_BENCH.map((p) => [p.number, p]));
+    const rename = (p) => {
+      if (!p || p.team !== 'home') return;
+      if (p.name && !OLD_DEMO_HOME_NAMES.includes(p.name)) return;
+      const squad = starterByNum.get(p.number) || benchByNum.get(p.number);
+      if (squad) p.name = squad.name;
+    };
+    b.players.forEach(rename);
+    (b.frames || []).forEach((f) => (f.players || []).forEach(rename));
+    b.bench = Array.isArray(b.bench) ? b.bench : [];
+    if (!b.bench.some((p) => p.team === 'home')) {
+      TAQUARUSSU_BENCH.forEach((p) => {
+        b.bench.push(normPlayer({
+          id: uid('p_'), team: 'home', number: p.number, name: p.name, gk: false
+        }));
+      });
+    }
   }
 
   /* Dá o mesmo id à mesma peça em todos os quadros. Quadros gerados pela IA
@@ -2697,19 +2726,37 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     };
   }
 
+  /* Elenco do Taquarussu Sport Clube (7 titulares em campo + banco). */
+  const TAQUARUSSU_STARTERS = [
+    { number: 1, name: 'Pedro Viana', x: 0.06, y: 0.50, gk: true },
+    { number: 2, name: 'Warlen', x: 0.20, y: 0.28 },
+    { number: 3, name: 'Felipe', x: 0.20, y: 0.72 },
+    { number: 4, name: 'João Victor', x: 0.40, y: 0.18 },
+    { number: 5, name: 'Uchôa', x: 0.40, y: 0.50 },
+    { number: 6, name: 'Daniel Roberto', x: 0.40, y: 0.82 },
+    { number: 7, name: 'Humbertto', x: 0.68, y: 0.50 }
+  ];
+  const TAQUARUSSU_BENCH = [
+    { number: 8, name: 'Bruno' },
+    { number: 9, name: 'Colombia' },
+    { number: 10, name: 'Kadu' },
+    { number: 11, name: 'Bodin' },
+    { number: 12, name: 'Raniel' },
+    { number: 13, name: 'Carlos Henrique' },
+    { number: 14, name: 'Café' }
+  ];
+  const OLD_DEMO_HOME_NAMES = ['Téo', 'Rafa', 'Bruno', 'Dudu', 'Caio', 'Vini', 'Léo'];
+
   function demoBoard() {
     const players = (list) => list.map(([number, name, x, y, team, gk]) => normPlayer({
       id: uid('p_'), number, name, x, y, team, gk: !!gk
     }));
-    const home = players([
-      [1, 'Téo', 0.06, 0.50, 'home', 1],
-      [2, 'Rafa', 0.20, 0.28, 'home'],
-      [3, 'Bruno', 0.20, 0.72, 'home'],
-      [4, 'Dudu', 0.40, 0.18, 'home'],
-      [5, 'Caio', 0.40, 0.50, 'home'],
-      [6, 'Vini', 0.40, 0.82, 'home'],
-      [7, 'Léo', 0.68, 0.50, 'home']
-    ]);
+    const home = TAQUARUSSU_STARTERS.map((p) => normPlayer({
+      id: uid('p_'), team: 'home', number: p.number, name: p.name, x: p.x, y: p.y, gk: !!p.gk
+    }));
+    const bench = TAQUARUSSU_BENCH.map((p) => normPlayer({
+      id: uid('p_'), team: 'home', number: p.number, name: p.name, x: 0.5, y: 0.5, gk: false
+    }));
     const away = players([
       [1, 'Marcos', 0.94, 0.50, 'away', 1],
       [2, 'Alan', 0.80, 0.28, 'away'],
@@ -2745,6 +2792,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     return normalizeBoard({
       title: 'Saída de bola',
       players: deep(home).concat(deep(away)),
+      bench: deep(bench),
       items: [deep(ball)],
       drawings: [],
       frames: [frame1, frame2],
